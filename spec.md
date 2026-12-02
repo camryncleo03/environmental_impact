@@ -31,7 +31,40 @@ Local Environment information:
 
 
 ## Calculations
+The app will perform the following calculations:
 
+1. Material Carbon Emissions
+
+Calculate the estimated carbon emissions associated with producing each construction material.
+
+Material Emissions = Material Quantity × Material Emission Factor
+
+2. Transportation Carbon Emissions
+
+Estimate emissions from transporting materials to the construction site.
+
+Transportation Emissions = Material Weight × Travel Distance × Transportation Emission Factor
+
+3. Total Project Carbon Emissions
+
+Add the emissions from material production and transportation to estimate the project's total carbon footprint.
+
+Total Emissions = Material Emissions + Transportation Emissions
+
+4. Local Environmental Impact
+
+Use a simple scoring system to identify potential environmental concerns associated with the project. Factors may include proximity to waterways or natural habitats and the types of materials being used.
+
+This will be a screening score based on available project information, not an exact measurement of environmental damage.
+
+5. Recommendations
+
+Use the results to provide simple recommendations for reducing the project's environmental impact. Recommendations may include:
+- Choosing materials with lower carbon emission factors.
+- Using locally sourced materials when appropriate.
+- Reducing material waste.
+- Considering recycled or reclaimed materials.
+- Reviewing project locations near sensitive environmental areas.
 
 ## Outputs
 The app will generate a project environmental report containing:

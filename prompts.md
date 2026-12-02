@@ -49,3 +49,23 @@
 - **Asked:** Commit these changes and push them to GitHub.
 - **Changed:** Committed the merged specification and prompt-log updates, preserving the local plant concept.
 - **Worked:** Partially; the commit succeeded locally, but the push failed because Git could not obtain a password.
+
+- **Who:** Megan Johnson
+- **Asked:** Define material and transportation carbon emissions, total project emissions, local environmental impact scoring, and recommendations.
+- **Changed:** Added the calculation and recommendation requirements to the specification while preserving the latest remote validation and scope updates.
+- **Worked:** Yes; the requirements are in the specification. Behavioral validation could not run because the repository has no app implementation.
+
+- **Who:** Megan Johnson
+- **Asked:** Pull the latest changes from GitHub.
+- **Changed:** Pulled the latest changes and confirmed the local branch was already up to date.
+- **Worked:** Yes; GitHub reported no new commits.
+
+- **Who:** Megan Johnson
+- **Asked:** Pull the latest changes from GitHub.
+- **Changed:** Pulled the latest changes and confirmed the local branch was already up to date.
+- **Worked:** Yes; GitHub reported no new commits.
+
+- **Who:** Camryn Cleo Marshall
+- **Asked:** Commit these changes and push them to GitHub.
+- **Changed:** Pulled the latest changes; the specification updates were already committed remotely.
+- **Worked:** No project changes remained to commit; the branch was up to date.
