@@ -29,3 +29,8 @@
 - **Asked:** Commit these changes and push them to GitHub.
 - **Changed:** Checked the worktree and pulled from GitHub; no project changes were pending.
 - **Worked:** No project changes were available to commit; the branch was up to date.
+
+- **Who:** Megan Johnson
+- **Asked:** Define material and transportation carbon emissions, total project emissions, local environmental impact scoring, and recommendations.
+- **Changed:** Added the calculation and recommendation requirements to the specification while preserving the latest remote validation and scope updates.
+- **Worked:** Yes; the requirements are in the specification. Behavioral validation could not run because the repository has no app implementation.
