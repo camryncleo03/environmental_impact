@@ -62,6 +62,11 @@
 
 - **Who:** Megan Johnson
 - **Asked:** Pull the latest changes from GitHub.
+- **Changed:** Pulled the latest report-output and visual-design requirements, preserving the local emissions-factor edit.
+- **Worked:** Yes; the remote updates were integrated without losing the local edit.
+
+- **Who:** Megan Johnson
+- **Asked:** Pull the latest changes from GitHub.
 - **Changed:** Pulled the latest changes and confirmed the local branch was already up to date.
 - **Worked:** Yes; GitHub reported no new commits.
 
