@@ -99,3 +99,8 @@
 - **Asked:** Read spec.md and review the design. Don't write any code. Point out problems and suggest improvements.
 - **Changed:** Reviewed the project specification and prepared design feedback; no code or specification content was changed.
 - **Worked:** Yes; the review was completed.
+
+- **Who:** Megan Johnson
+- **Asked:** Commit these changes and push them to GitHub.
+- **Changed:** Committed the expanded project specification, including material and transportation input behavior, environmental scoring, recommendations, output details, and screen flow.
+- **Worked:** Yes; documentation checks passed and the changes were pushed. Behavioral validation could not run because the repository has no app implementation.
