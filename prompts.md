@@ -111,6 +111,11 @@
 - **Worked:** Yes; documentation checks passed and the changes were pushed. Behavioral validation could not run because the repository has no app implementation.
 
 - **Who:** Megan Johnson
+- **Asked:** Commit changes to GitHub and pull the most recent changes.
+- **Changed:** Pulled the latest workbook and CSV updates, then updated the specification to reference the populated material-factor CSV.
+- **Worked:** Yes; the CSV file exists in the repository and the documentation changes were pushed. Behavioral validation could not run because the repository has no app implementation.
+
+- **Who:** Megan Johnson
 - **Asked:** Pull most recent changes from GitHub.
 - **Changed:** Pulled the latest changes and confirmed the local branch was already up to date.
 - **Worked:** Yes; GitHub reported no new commits.
