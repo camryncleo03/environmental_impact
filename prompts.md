@@ -178,4 +178,9 @@
 - **Who:** Camryn Cleo Marshall
 - **Asked:** Commit the team workflow changes with the requested message and push them to GitHub.
 - **Changed:** Confirmed the spec changes were already committed and pushed; recorded this request in the prompt log.
+
+- **Who:** Megan Johnson
+- **Asked:** Pull the most recent changes from GitHub.
+- **Changed:** Pulled the app implementation, GitHub Pages deployment workflow, and revised specification; resolved the local end-of-file conflict without dropping remote content.
+- **Worked:** Yes; the latest changes are integrated. The GitHub Pages site still needs its source configured to GitHub Actions for first deployment.
 - **Worked:** Yes; the prompt-log entry was committed and pushed with the requested message. No spec changes were pending.
