@@ -22,9 +22,9 @@ Users can add multiple materials to one project using an "Add Material" button.
 -Material Quantity, type: number box
 -Unit, type: dropdown list (Cubic Yards (yd³), Cubic Feet (ft³), Square Feet (ft²), Linear Feet (ft), Pounds (lbs), Tons (US short tons), Board Feet (BF), Pieces (each))
 -Emission factor:
-    -type: automatically filled based on the selected material/product using a built-in database of researched emission factors (kg CO₂e per unit) (read etc for database with emission factors)
+    -type: automatically filled based on the selected material/product using a built-in database of researched emission factors (kg CO₂e per unit) (read Construction_Material_Carbon_Calculator_Populated.csv for database with emission factors)
     -Each product will have a specified emission factor and unit
-    -The database will use material emission factors from file etc.
+    -The database will use material emission factors from file Construction_Material_Carbon_Calculator_Populated.csv.
     -The app will automatically convert units when needed
     -If an emission factor is unavailable the app will notify the user and will not calculate emissions for that material
     -The "Other" option will allow users to enter a custom material name, emission factor, and unit
