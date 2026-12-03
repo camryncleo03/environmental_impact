@@ -94,3 +94,8 @@
 - **Asked:** Pull the latest changes from GitHub.
 - **Changed:** Pulled the latest prompt-log update from GitHub and recorded this request.
 - **Worked:** Yes; the branch was fast-forwarded successfully.
+
+- **Who:** Megan Johnson
+- **Asked:** Read spec.md and review the design. Don't write any code. Point out problems and suggest improvements.
+- **Changed:** Reviewed the project specification and prepared design feedback; no code or specification content was changed.
+- **Worked:** Yes; the review was completed.
