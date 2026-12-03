@@ -89,3 +89,33 @@
 - **Asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
 - **Changed:** Pulled the latest commits and reviewed the specification and prompt-log updates.
 - **Worked:** Yes; the updates were pulled and summarized.
+
+- **Who:** Camryn Cleo Marshall
+- **Asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
+- **Changed:** Pulled the latest commit and confirmed it only updated the prompt log.
+- **Worked:** Yes; the branch is up to date and the update is summarized.
+
+- **Who:** Megan Johnson
+- **Asked:** Pull the latest changes from GitHub.
+- **Changed:** Pulled the latest prompt-log update from GitHub and recorded this request.
+- **Worked:** Yes; the branch was fast-forwarded successfully.
+
+- **Who:** Megan Johnson
+- **Asked:** Read spec.md and review the design. Don't write any code. Point out problems and suggest improvements.
+- **Changed:** Reviewed the project specification and prepared design feedback; no code or specification content was changed.
+- **Worked:** Yes; the review was completed.
+
+- **Who:** Megan Johnson
+- **Asked:** Commit these changes and push them to GitHub.
+- **Changed:** Committed the expanded project specification, including material and transportation input behavior, environmental scoring, recommendations, output details, and screen flow.
+- **Worked:** Yes; documentation checks passed and the changes were pushed. Behavioral validation could not run because the repository has no app implementation.
+
+- **Who:** Megan Johnson
+- **Asked:** Pull most recent changes from GitHub.
+- **Changed:** Pulled the latest changes and confirmed the local branch was already up to date.
+- **Worked:** Yes; GitHub reported no new commits.
+
+- **Who:** Camryn Cleo Marshall
+- **Asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
+- **Changed:** Fast-forwarded the latest specification and prompt-log updates and reviewed the commits.
+- **Worked:** Yes; the pull succeeded. The specification's behavioral validation cases could not be run because the repository has no app implementation.
