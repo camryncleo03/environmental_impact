@@ -164,3 +164,8 @@
 - **Asked:** Confirmed the preference for a functional app after clarifying the conflicting no-code and index.html instructions.
 - **Changed:** Implemented index.html as a CSV-backed material and transportation emissions calculator with local environmental screening, report generation, input validation, and an unknown-conditions warning.
 - **Worked:** Yes locally; browser checks verified the calculation fixtures, unit conversions, scoring boundaries, transportation recommendation threshold, CSV error handling, and responsive layout. GitHub Pages validation could not run because no Pages site is configured (the project URL returned 404).
+
+- **Who:** Camryn Cleo Marshall
+- **Asked:** Asked what the missing Pages site meant and requested that the app be made to work in the browser.
+- **Changed:** Added a GitHub Actions Pages deployment workflow that publishes only index.html and its companion CSV, and documented the required first-time Pages setup.
+- **Worked:** Partially; the app loads over local HTTP, but the first deployment failed because GitHub Pages is not enabled for this repository. The repository Pages source still needs to be set to GitHub Actions.
