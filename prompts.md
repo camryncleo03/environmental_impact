@@ -169,3 +169,8 @@
 - **Asked:** Asked what the missing Pages site meant and requested that the app be made to work in the browser.
 - **Changed:** Added a GitHub Actions Pages deployment workflow that publishes only index.html and its companion CSV, and documented the required first-time Pages setup.
 - **Worked:** Partially; the app loads over local HTTP, but the first deployment failed because GitHub Pages is not enabled for this repository. The repository Pages source still needs to be set to GitHub Actions.
+
+- **Who:** Camryn Cleo Marshall
+- **Asked:** Add a simple Team workflow section assigning each teammate's app and specification contributions.
+- **Changed:** Added Camryn's, Megan's, and Annie's responsibilities to the Team workflow section in spec.md.
+- **Worked:** Yes; the section lists each teammate's screen and spec responsibilities.

@@ -200,3 +200,8 @@ The app will provide a simple way for users to estimate and understand the poten
 - **Project inputs:** Collects project details and material rows. Users can add, edit, or remove material rows, then continue.
 - **Environmental information:** Collects site area, disturbed area, existing land type, waterway proximity, and vegetation removal. Users can generate the report.
 - **Project report:** Displays total, material, and transportation emissions; the environmental score and supplementary plant; and recommendations. Users can return to earlier screens, edit inputs, and regenerate the report.
+
+## Team workflow
+- **Camryn:** Introduction screen and project-start flow; validation, platform, and out-of-scope sections of the spec.
+- **Megan:** Project inputs screen for adding and editing materials; inputs and calculations sections of the spec.
+- **Annie:** Report screen and report display; look and feel and outputs sections of the spec.
