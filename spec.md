@@ -131,37 +131,42 @@ The app will have a clean, modern design with a sustainability theme.
 - Respect the user's reduced-motion preference; the plant animation must not be required to understand the result.
 - Keep the app professional and understandable to users without an environmental engineering background. Use responsive layouts, keyboard-accessible controls, visible field labels, and clear text errors. Do not rely on color alone to convey meaning.
 
-## Validation
+## Validation plan
 
-### Test 1: Materials without transportation
+Run these checks against the app in a browser served over HTTP, both locally and from GitHub Pages. Opening the page with a `file://` URL is not a supported test. A check passes only when the observed result matches the expected result and no uncaught error, `NaN`, or infinite value appears.
 
-- Ready-Mix Concrete: 10 cubic yards × 0.13 kg CO₂e per cubic yard = 1.30 kg CO₂e.
-- Structural Steel Beams: 2 US short tons = 4,000 pounds; 4,000 pounds × 1.9 kg CO₂e per pound = 7,600.00 kg CO₂e.
-- Dimensional Lumber: 500 board feet × 0.11 kg CO₂e per board foot = 55.00 kg CO₂e.
-- Expected total material emissions: 7,656.30 kg CO₂e. No transportation emissions are added.
+### Calculation fixtures
 
-### Test 2: Materials with transportation
+| Test | What to do | Expected result and pass evidence |
+| --- | --- | --- |
+| Materials without transportation | Enter 10 cubic yards of Ready-Mix Concrete, 2 US short tons of Structural Steel Beams, and 500 board feet of Dimensional Lumber. Leave transportation at zero. | Material emissions are 1.30 kg CO₂e, 7,600.00 kg CO₂e, and 55.00 kg CO₂e respectively. Total emissions are 7,656.30 kg CO₂e and transportation emissions are zero. |
+| Materials with transportation | Enter 5 cubic yards of Ready-Mix Concrete and 1 US short ton of Structural Steel Beams. Use 2 metric tonnes per cubic yard for concrete transport weight, 1 US short ton for steel, and a 50-mile round-trip Semi-Truck distance. | Material emissions total 3,800.65 kg CO₂e. Transportation emissions are 160.93 kg CO₂e for concrete and 14.60 kg CO₂e for steel, totaling 175.53 kg CO₂e. Project emissions total 3,976.18 kg CO₂e. Transportation is 4.41% of the total, so the high-transport recommendation does not appear. |
+| Unit equivalence | Compare Ready-Mix Concrete entered as 1 cubic yard and as 27 cubic feet. Compare Structural Steel Beams entered as 1 US short ton and as 2,000 pounds. Compare Dimensional Lumber entered as 12 board feet and as 1 cubic foot. | Each pair produces the same material emissions after conversion to the CSV reference unit. |
+| Transportation conversion and round trip | Enter 1 US short ton and a 10-mile round-trip distance. Check the transport calculation using 0.2919944636 kg CO₂e per US short-ton-mile. | Transportation emissions are 2.92 kg CO₂e. The app does not double the entered round-trip distance. |
 
-- Ready-Mix Concrete: 5 cubic yards × 0.13 kg CO₂e per cubic yard = 0.65 kg CO₂e.
-- Structural Steel Beams: 1 US short ton = 2,000 pounds; 2,000 pounds × 1.9 kg CO₂e per pound = 3,800.00 kg CO₂e.
-- Concrete transportation weight: 2 metric tonnes per cubic yard × 5 cubic yards = 10 metric tonnes = 11.023113 US short tons.
-- Steel transportation weight: 1 US short ton.
-- Enter a 50-mile round-trip distance and select Semi-Truck. The validation-only factor is 0.2 kg CO₂e per metric tonne-kilometer, equivalent to 0.2919944636 kg CO₂e per US short-ton-mile using the conversions in Transportation information.
-- Expected concrete transportation emissions: 160.93 kg CO₂e. Expected steel transportation emissions: 14.60 kg CO₂e. Expected total transportation emissions: 175.53 kg CO₂e.
-- Expected total project emissions: 3,976.18 kg CO₂e.
-- Transportation is 4.41% of the Test 2 total, so the high-transportation recommendation is not triggered.
+### Input, scoring, and update behavior
 
-### Input and update checks
+| Test | What to do | Expected result and pass evidence |
+| --- | --- | --- |
+| Multiple material rows | Add two rows for the same product, change one quantity, then remove that row. | Rows remain independent; emissions and totals update after each edit or removal. |
+| Missing required values | Try to add a row without a product or quantity. | The row is not silently calculated; a clear error identifies the missing field. |
+| Zero values | Enter zero for a material quantity or transportation distance. | Zero is accepted and contributes zero emissions for that input. |
+| Negative values | Try negative material quantity, transportation weight, distance, site area, and disturbed area. | Each value is rejected with a field-level error; no negative emissions or score are reported. |
+| Malformed numeric values | Attempt blank, text, `NaN`, infinity, and values large enough to overflow an emissions calculation. | Invalid inputs and non-finite calculations are rejected with a clear error; the app remains usable and does not display `NaN` or infinity. |
+| Site-area boundaries | Try a zero site area, disturbed area greater than site area, disturbed area equal to site area, and exactly 50% disturbed area. | Zero site area and disturbed area above site area are invalid. Equal areas are valid. Exactly 50% earns 2 points. |
+| Environmental score boundaries | Test known-condition combinations that produce 0, 2, 3, 5, and 6 points; set each scored question to Unknown in turn. | Scores map to Low (0–2 points), Moderate (3–5 points), or High (6 points). Unknown conditions show a warning and provisional score based only on known conditions. |
+| Transportation recommendation boundary | Test a project with zero total emissions, one where transportation is below 20% of total emissions, one exactly at 20%, and one above 20%. | Zero total does not trigger the recommendation; below 20% does not trigger it; 20% and above do. |
+| Recalculation and navigation | Generate a report, return to inputs, change quantity or distance, then regenerate. | The report reflects the changed values and does not retain stale totals. |
 
-- Reject negative material quantities, transportation weights, distances, site areas, or disturbed areas.
-- Show an error if a required material or quantity is missing.
-- Reject a disturbed area greater than the total site area; the total site area must be greater than zero.
-- A quantity or distance of zero is valid and must not create emissions for that input.
-- Changing a valid material quantity or round-trip distance updates material, transportation, and total emissions.
-- A disturbed-land share of exactly 50% adds 2 environmental points.
-- Environmental scores must remain within 0–6 points and map to the stated Low, Moderate, and High ranges.
-- A transportation share below 20% does not trigger the high-transportation recommendation; a share at or above 20% does. A zero-emissions project does not trigger it.
-- If the CSV cannot be loaded or parsed, display exactly: "CSV file cannot load. Try reloading the file again."
+### CSV, failure, and accessibility checks
+
+| Test | What to do | Expected result and pass evidence |
+| --- | --- | --- |
+| CSV companion loading | Load the app locally over HTTP and from its GitHub Pages path. Compare available products, reference units, and factors with the CSV. | CSV loads from the relative path in both environments; material options and factors match the CSV, and the Excel workbook is not required. |
+| Missing CSV | Rename or temporarily make the CSV unavailable, then reload the app. | The exact message `CSV file cannot load. Try reloading the file again.` appears, and calculations cannot proceed using stale or fallback data. |
+| Broken CSV | Test a CSV with a missing required header, malformed row, blank factor, or non-numeric factor. | The same exact error message appears; invalid rows are not presented as usable factors and the app does not crash. |
+| No custom material path | Inspect material controls and try to select or enter an unlisted material or custom factor. | Only products listed in the CSV are available; no custom-material or custom-factor controls are present. |
+| Accessibility and layout | Navigate using only a keyboard, inspect labels and errors with a screen reader, resize to a narrow viewport, and enable reduced motion. | All fields and actions are operable and labeled; errors and scores are understandable without color or animation; layout remains usable and plant motion is reduced or disabled. |
 
 ## Out of Scope
 - Certified full life-cycle assessments.

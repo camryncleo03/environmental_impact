@@ -154,3 +154,8 @@
 - **Asked:** Revise the specification to remove custom materials, clarify unit and transportation conversions, fix scoring and validation, remove erosion control, define high transportation emissions, and specify CSV loading with index.html.
 - **Changed:** Updated the specification and removed the Other material row from the CSV.
 - **Worked:** Yes; CSV and calculation checks passed. Runtime validation was unavailable because the repository does not contain index.html.
+
+- **Who:** Camryn Cleo Marshall
+- **Asked:** Read spec.md, add a validation plan with expected results and break tests, do not write code, and create index.html.
+- **Changed:** Added a test matrix for calculations, edge cases, CSV failures, and accessibility. Did not create index.html because that conflicts with the instruction not to write code.
+- **Worked:** The documentation change is ready for validation; index.html creation needs clarification.
