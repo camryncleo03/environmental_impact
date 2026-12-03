@@ -149,3 +149,8 @@
 - **Asked:** Read spec.md and review the design. Don't write any code. Point out any problems and suggest improvements.
 - **Changed:** Reviewed the specification and its material-factor CSV; no code or specification content was changed.
 - **Worked:** Yes; design feedback was prepared. Behavioral validation could not run because the repository has no app implementation.
+
+- **Who:** Camryn Cleo Marshall
+- **Asked:** Revise the specification to remove custom materials, clarify unit and transportation conversions, fix scoring and validation, remove erosion control, define high transportation emissions, and specify CSV loading with index.html.
+- **Changed:** Updated the specification and removed the Other material row from the CSV.
+- **Worked:** Yes; CSV and calculation checks passed. Runtime validation was unavailable because the repository does not contain index.html.
