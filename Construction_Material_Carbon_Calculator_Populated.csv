@@ -1,0 +1,24 @@
+Material Type,Material/Product,Material Quantity,Unit,Emission Factor (kg CO2e/unit),CO2 Emissions per Unit Quantity (kg CO2e)
+Concrete,Ready-Mix Concrete,1,Cubic Yards (yd³),0.13,0.13
+Concrete,Precast Concrete,1,Cubic Feet (ft³),0.16,0.16
+Concrete,Concrete Blocks,1,Pieces (each),1.8,1.8
+Steel,Reinforcing Steel (Rebar),1,Linear Feet (ft),1.4,1.4
+Steel,Structural Steel Beams,1,Pounds (lbs),1.9,1.9
+Steel,Steel Studs,1,Linear Feet (ft),1.7,1.7
+Lumber,Dimensional Lumber,1,Board Feet (BF),0.11,0.11
+Lumber,Plywood,1,Pieces (each),0.45,0.45
+Lumber,Oriented Strand Board (OSB),1,Pieces (each),0.55,0.55
+Asphalt,Asphalt Pavement,1,Tons (US short tons),45,45
+Roofing Materials,Asphalt Shingles,1,Square Feet (ft²),0.95,0.95
+Brick,Clay Brick,1,Pieces (each),0.24,0.24
+Brick,Concrete Brick,1,Pieces (each),0.2,0.2
+Insulation,Fiberglass Insulation,1,Square Feet (ft²),1.2,1.2
+Insulation,Mineral Wool Insulation,1,Square Feet (ft²),1.1,1.1
+Insulation,Foam Board Insulation,1,Square Feet (ft²),3.5,3.5
+Drywall,Gypsum Drywall,1,Square Feet (ft²),0.39,0.39
+Aluminum,Aluminum Sheets,1,Square Feet (ft²),8.6,8.6
+Aluminum,Aluminum Framing,1,Linear Feet (ft),9.2,9.2
+Glass,Window Glass,1,Square Feet (ft²),1,1
+Glass,Tempered Glass,1,Square Feet (ft²),1.4,1.4
+Roofing Materials,Metal Roofing,1,Square Feet (ft²),2.8,2.8
+Other,Other,1,Pieces (each),0,0

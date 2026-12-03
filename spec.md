@@ -125,7 +125,7 @@ For this test, the hypothetical transportation factor is 0.2 kg CO2e per ton-km,
 
 
 ## Platform and structure
-Web app built with HTML, CSS, and JavaScript. It will a single index.html file and be hosted on GitHub Pages. Material emissions factors will be stored in the program.
+Web app built with HTML, CSS, and JavaScript. It will be a single index.html file hosted on GitHub Pages. Material emission factors for the inputs will be referenced from the [Construction_Material_Carbon_Calculator_Populated.csv](./Construction_Material_Carbon_Calculator_Populated.csv) file.
 
 ## Users
 The app will be a web app built with HTML, CSS, and JavaScript. It will use one index.html file and be hosted on GitHub Pages. Material emission factors will be stored directly in the program.

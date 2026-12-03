@@ -80,6 +80,11 @@
 - **Changed:** Confirmed the Outputs and Look and feel updates are committed locally and attempted to push them.
 - **Worked:** Partially; no new specification changes were pending, and the push failed because Git could not obtain a password.
 
+- **Who:** Megan Johnson
+- **Asked:** Convert the construction-material carbon calculator workbook to CSV and document its link in Platform and structure.
+- **Changed:** Exported the workbook worksheet to CSV and linked the CSV from the specification.
+- **Worked:** Yes; the CSV contents were verified against the worksheet and the spec link was added.
+
 - **Who:** Camryn Cleo Marshall
 - **Asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
 - **Changed:** Pulled the latest commits and reviewed the specification and prompt-log updates.
