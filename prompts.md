@@ -163,4 +163,4 @@
 - **Who:** Camryn Cleo Marshall
 - **Asked:** Confirmed the preference for a functional app after clarifying the conflicting no-code and index.html instructions.
 - **Changed:** Implemented index.html as a CSV-backed material and transportation emissions calculator with local environmental screening, report generation, input validation, and an unknown-conditions warning.
-- **Worked:** Yes; browser checks verified the calculation fixtures, unit conversions, scoring boundaries, transportation recommendation threshold, CSV error handling, and responsive layout.
+- **Worked:** Yes locally; browser checks verified the calculation fixtures, unit conversions, scoring boundaries, transportation recommendation threshold, CSV error handling, and responsive layout. GitHub Pages validation could not run because no Pages site is configured (the project URL returned 404).
