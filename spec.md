@@ -186,6 +186,8 @@ The CSV is the source of truth for material types, products, reference units, an
 
 All calculations run in JavaScript without external databases or APIs. Both companion files must be included in the GitHub Pages deployment.
 
+The `.github/workflows/deploy-pages.yml` workflow publishes only `index.html` and the companion CSV. It runs on pushes to `main` that change either file or the workflow itself. For the first deployment, set the repository's Pages build and deployment source to **GitHub Actions** in Settings > Pages.
+
 ## Users
 The app is intended for construction managers, contractors, civil engineers, architects, and students.
 
