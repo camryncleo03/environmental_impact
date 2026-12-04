@@ -180,6 +180,42 @@
       color: var(--green-dark);
     }
     .evaluation-icon svg { width: 1.55rem; height: 1.55rem; }
+    .feature-highlights { margin-top: clamp(2rem, 4vw, 3rem); }
+    .feature-highlights h2 {
+      margin-bottom: 1rem;
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+    }
+    .feature-highlight-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .feature-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      min-height: 4rem;
+      padding: .85rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: .92rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+    .feature-highlight-indicator {
+      flex: 0 0 .55rem;
+      width: .55rem;
+      height: .55rem;
+      margin-top: .35rem;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 .2rem var(--green-soft);
+    }
     .how-step-number {
       display: inline-flex;
       align-items: center;
@@ -376,6 +412,8 @@
       .hero .button { width: 100%; max-width: 22rem; }
       .how-steps, .evaluation-cards { grid-template-columns: 1fr; gap: .85rem; }
       .how-step, .evaluation-card { min-height: 0; }
+      .feature-highlight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .feature-highlight { min-height: 0; padding: .75rem; font-size: .86rem; }
       .form-grid, .material-grid, .report-grid { grid-template-columns: 1fr; }
       .report-card.wide, .field.full { grid-column: auto; }
       .screen-heading { display: block; }
@@ -466,6 +504,15 @@
             <p>Screen site disturbance, land type, nearby waterways or wetlands, and vegetation removal for potential concerns.</p>
           </article>
         </div>
+      </section>
+      <section class="feature-highlights" aria-labelledby="featureHighlightsTitle">
+        <h2 id="featureHighlightsTitle">Feature Highlights</h2>
+        <ul class="feature-highlight-list">
+          <li class="feature-highlight"><span class="feature-highlight-indicator" aria-hidden="true"></span><span>Construction material emission factors</span></li>
+          <li class="feature-highlight"><span class="feature-highlight-indicator" aria-hidden="true"></span><span>Automatic emissions calculations</span></li>
+          <li class="feature-highlight"><span class="feature-highlight-indicator" aria-hidden="true"></span><span>Project-specific recommendations</span></li>
+          <li class="feature-highlight"><span class="feature-highlight-indicator" aria-hidden="true"></span><span>Environmental screening results</span></li>
+        </ul>
       </section>
       <p class="fine-print">Results are educational estimates, not a certified life-cycle assessment or official environmental assessment.</p>
     </section>

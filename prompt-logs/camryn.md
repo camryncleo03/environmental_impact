@@ -249,3 +249,25 @@ Place this section below the "How It Works" section. Do not change the actual ca
 ```
 - **Summary:** Added a concise, responsive three-card “What We Evaluate” section with decorative icons below “How It Works”; left all calculation and screening logic unchanged.
 - **Files changed:** `index.html`, `prompt-logs/camryn.md`
+
+### Entry 25
+- **Date and time:** 2026-12-04T15:56:13.993-07:00
+- **Verbatim prompt:**
+```text
+I would like to add a small feature highlights section to the homepage of THE GREEN MACHINE.
+
+Include four short highlights:
+- Construction material emission factors
+- Automatic emissions calculations
+- Project-specific recommendations
+- Environmental screening results
+Use a simple, clean layout with subtle icons or small visual indicators.
+
+Keep this section compact so the homepage does not feel overcrowded.
+
+Match the existing visual style and make sure it works on mobile screens.
+
+Do not add functionality that the app does not currently support. This section should only describe existing featurees
+```
+- **Summary:** Added a compact responsive feature-highlights section describing existing app capabilities with subtle visual indicators and no new functionality.
+- **Files changed:** `index.html`, `prompt-logs/camryn.md`
