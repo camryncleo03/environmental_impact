@@ -271,3 +271,20 @@ Do not add functionality that the app does not currently support. This section s
 ```
 - **Summary:** Added a compact responsive feature-highlights section describing existing app capabilities with subtle visual indicators and no new functionality.
 - **Files changed:** `index.html`, `prompt-logs/camryn.md`
+
+### Entry 26
+- **Date and time:** 2026-12-04T15:57:56.625-07:00
+- **Verbatim prompt:**
+```text
+Please review the "Start a new project" button and the homepage navigation in index.html. I want to make sure the project-start flow is clear and reliable.
+
+Check that:
+- Clicking "Start a new project" takes the user to the project input screen.
+- Starting a new project correctly resets previous project information.
+- The existing material row is initialized correctly.
+- Returning to the homepage works correctly.
+- The user can start a new project after completing or leaving a previous project.
+Do not unnecessarily rewrite the existing JavaScript. Only fix issues you can identify and explain any changes before making them.
+```
+- **Summary:** Reviewed and browser-tested the project-start and return-home flows. All checks passed, so no application code changes were needed.
+- **Files changed:** `prompt-logs/camryn.md`
