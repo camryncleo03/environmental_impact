@@ -177,3 +177,24 @@ Right now we have one prompt log. Create one prompt log per team member in the f
 - **Verbatim prompt:** `Make sure each of the cities under the project location in Utah are in alphabetical order. Make each type of material and everything with dropdowns alphabetical order as well.`
 - **Summary:** Alphabetized the project location and environmental dropdowns, and sorted CSV-backed types, products, quantity units, and transportation methods when their options are added; verified the rendered choices in the local browser.
 - **Files changed:** `index.html`, `spec.md`, `prompt-logs/camryn.md`
+
+### Entry 22
+- **Date and time:** 2026-12-04T15:49:14.945-07:00
+- **Verbatim prompt:**
+```text
+I want to improve the homepage introduction of THE GREEN MACHINE.
+
+Keep the existing overall design, including the dark green header, green and white color palette, plant graphic, and rounded card styling.
+
+Please improve the hero section with the following:
+- Keep the heading "Build with a lighter footprint."
+- Replace the current introductory paragraph with: "Understand the environmental impact of your construction project. Estimate material and transportation emissions, evaluate local site conditions, and discover practical ways to make more sustainable building decisions."
+- Keep the "Start a new project" button prominent and easy to find.
+- Make the layout feel polished, professional, and visually balanced.
+- Make sure the page works well on both desktop and mobile screens.
+Do not change the functionality of the start button or any other screens.
+
+Only make changes related to the homepage hero section. Explain what you changed when finished.
+```
+- **Summary:** Updated only the homepage hero copy and styling; preserved the existing heading, plant, palette, rounded card, and start-button behavior while refining its spacing and mobile layout.
+- **Files changed:** `index.html`, `prompt-logs/camryn.md`
