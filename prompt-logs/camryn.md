@@ -198,3 +198,28 @@ Only make changes related to the homepage hero section. Explain what you changed
 ```
 - **Summary:** Updated only the homepage hero copy and styling; preserved the existing heading, plant, palette, rounded card, and start-button behavior while refining its spacing and mobile layout.
 - **Files changed:** `index.html`, `prompt-logs/camryn.md`
+
+### Entry 23
+- **Date and time:** 2026-12-04T15:51:51.762-07:00
+- **Verbatim prompt:**
+```text
+I want to add a new "How It Works" section below the homepage hero section.
+
+Create three visually consistent cards or columns explaining the three main steps of using THE GREEN MACHINE:
+1. Enter Project Details
+Description: Add construction materials, quantities, and transportation information to estimate project emissions.
+2. Screen Site Conditions
+Description: Provide information about land disturbance, existing land type, nearby waterways, and vegetation removal.
+3. Review Your Results
+Description: View estimated carbon emissions, environmental concerns, and recommendations for reducing environmental impacts.
+Design requirements:
+
+- Use the existing green and white color palette.
+- Make the three steps visually distinct and easy to scan.
+- Use simple numbered indicators or subtle icons.
+- Keep the design professional and consistent with the existing homepage.
+- Make the cards stack neatly on smaller screens.
+Place this section below the hero and above the disclaimer. Do not modify any other screens or existing application logic.
+```
+- **Summary:** Added a responsive three-card “How It Works” section below the hero and above the disclaimer without changing application logic or other screens.
+- **Files changed:** `index.html`, `prompt-logs/camryn.md`
