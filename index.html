@@ -154,12 +154,12 @@
     .hero-plant { font-size: clamp(7rem, 17vw, 12rem); filter: drop-shadow(0 14px 12px rgba(24,60,43,.12)); }
     .how-it-works { margin-top: clamp(2.5rem, 5vw, 4rem); }
     .how-it-works h2 { margin-bottom: 1.25rem; }
-    .how-steps {
+    .how-steps, .evaluation-cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
     }
-    .how-step {
+    .how-step, .evaluation-card {
       min-height: 190px;
       padding: 1.4rem;
       border: 1px solid var(--line);
@@ -167,6 +167,19 @@
       background: var(--paper);
       box-shadow: var(--shadow);
     }
+    .what-we-evaluate { margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .what-we-evaluate h2 { margin-bottom: 1.25rem; }
+    .evaluation-icon {
+      display: grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-bottom: 1rem;
+      place-items: center;
+      border-radius: .85rem;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+    .evaluation-icon svg { width: 1.55rem; height: 1.55rem; }
     .how-step-number {
       display: inline-flex;
       align-items: center;
@@ -181,8 +194,8 @@
       letter-spacing: .04em;
       text-transform: uppercase;
     }
-    .how-step h3 { margin-bottom: .5rem; }
-    .how-step p { margin-bottom: 0; color: var(--muted); }
+    .how-step h3, .evaluation-card h3 { margin-bottom: .5rem; }
+    .how-step p, .evaluation-card p { margin-bottom: 0; color: var(--muted); }
 
     .button {
       display: inline-flex;
@@ -361,8 +374,8 @@
       .hero-art { min-height: 150px; }
       .hero-plant { font-size: clamp(5.5rem, 22vw, 7rem); }
       .hero .button { width: 100%; max-width: 22rem; }
-      .how-steps { grid-template-columns: 1fr; gap: .85rem; }
-      .how-step { min-height: 0; }
+      .how-steps, .evaluation-cards { grid-template-columns: 1fr; gap: .85rem; }
+      .how-step, .evaluation-card { min-height: 0; }
       .form-grid, .material-grid, .report-grid { grid-template-columns: 1fr; }
       .report-card.wide, .field.full { grid-column: auto; }
       .screen-heading { display: block; }
@@ -415,6 +428,42 @@
             <span class="how-step-number">Step 3</span>
             <h3>Review Your Results</h3>
             <p>View estimated carbon emissions, environmental concerns, and recommendations for reducing environmental impacts.</p>
+          </article>
+        </div>
+      </section>
+      <section class="what-we-evaluate" aria-labelledby="whatWeEvaluateTitle">
+        <h2 id="whatWeEvaluateTitle">What We Evaluate</h2>
+        <div class="evaluation-cards">
+          <article class="evaluation-card">
+            <span class="evaluation-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/>
+                <path d="m4.3 7.6 7.7 4.3 7.7-4.3M12 12v9M8 5.3l8 4.4"/>
+              </svg>
+            </span>
+            <h3>Material Emissions</h3>
+            <p>Estimate carbon emissions from the construction materials used in your project.</p>
+          </article>
+          <article class="evaluation-card">
+            <span class="evaluation-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/>
+                <circle cx="7.5" cy="18" r="1.8"/>
+                <circle cx="18" cy="18" r="1.8"/>
+              </svg>
+            </span>
+            <h3>Transportation Emissions</h3>
+            <p>Estimate carbon emissions from transporting construction materials to your project.</p>
+          </article>
+          <article class="evaluation-card">
+            <span class="evaluation-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 4c-9 0-14 3.5-14 9a5 5 0 0 0 5 5c5.5 0 9-5 9-14Z"/>
+                <path d="M5 20c2.5-4 5.5-6.5 10-9"/>
+              </svg>
+            </span>
+            <h3>Local Environmental Impact</h3>
+            <p>Screen site disturbance, land type, nearby waterways or wetlands, and vegetation removal for potential concerns.</p>
           </article>
         </div>
       </section>

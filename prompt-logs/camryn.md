@@ -223,3 +223,29 @@ Place this section below the hero and above the disclaimer. Do not modify any ot
 ```
 - **Summary:** Added a responsive three-card “How It Works” section below the hero and above the disclaimer without changing application logic or other screens.
 - **Files changed:** `index.html`, `prompt-logs/camryn.md`
+
+### Entry 24
+- **Date and time:** 2026-12-04T15:54:13.370-07:00
+- **Verbatim prompt:**
+```text
+Okay now I want to add a "What We Evaluate" section to the homepage of THE GREEN MACHINE.
+
+Include three cards describing the main areas the app evaluates:
+
+1. Material Emissions
+Explain that the app estimates carbon emissions associated with the construction materials used in a project.
+2. Transportation Emissions
+Explain that the app estimates carbon emissions associated with transporting construction materials.
+3. Local Environmental Impact
+Explain that the app screens for potential environmental concerns related to site disturbance, existing land type, proximity to waterways or wetlands, and vegetation removal.
+Design requirements:
+
+- Use three matching cards with simple icons.
+- Keep the existing green, white, and neutral color scheme.
+- Make the descriptions understandable to someone without an environmental engineering background.
+- Keep the section visually clean and avoid excessive text.
+- Ensure the layout works on mobile screens.
+Place this section below the "How It Works" section. Do not change the actual calculation or environmental screening logic.
+```
+- **Summary:** Added a concise, responsive three-card “What We Evaluate” section with decorative icons below “How It Works”; left all calculation and screening logic unchanged.
+- **Files changed:** `index.html`, `prompt-logs/camryn.md`
