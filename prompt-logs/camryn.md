@@ -1,0 +1,173 @@
+# Camryn Prompt Log
+
+Entries are kept in the old prompt-log order. Exact prompts and submission times are used when retained session history provides them. Older entries in `prompts.md` did not preserve original prompt text or submission times; for those entries, the prior "Asked" wording is retained as a paraphrase and the timestamp is the related log commit time. These are identified explicitly rather than presented as verbatim prompts.
+
+## Project history
+
+### Entry 1
+- **Date and time:** 2026-12-02T13:45:37.869-07:00
+- **Verbatim prompt:** `Commit with the message "Start spec".`
+- **Summary:** Started the project specification and recorded the request.
+- **Files changed:** `spec.md`, `prompts.md`
+
+### Entry 2
+- **Date and time:** 2026-12-02T13:46:45.559-07:00
+- **Verbatim prompt:** `Commit these changes and push them to GitHub.`
+- **Summary:** Checked for pending changes; there were no project changes to commit.
+- **Files changed:** No project files; `prompts.md` recorded the request.
+
+### Entry 3
+- **Date and time:** 2026-12-02T14:17:22.528-07:00
+- **Verbatim prompt:** `Commit these changes and push them to GitHub.`
+- **Summary:** Preserved the local validation, scope, platform, user, and screen updates while incorporating the remote specification.
+- **Files changed:** `spec.md`, `prompts.md`
+
+### Entry 4
+- **Date and time:** 2026-12-02T14:18:08.443-07:00
+- **Verbatim prompt:** `Commit these changes and push them to GitHub.`
+- **Summary:** Checked the worktree and pulled; no project changes were pending.
+- **Files changed:** No project files; `prompts.md` recorded the request.
+
+### Entry 5
+- **Date and time:** 2026-12-02T14:21:59.263-07:00
+- **Verbatim prompt:** `Commit these changes and push them to GitHub.`
+- **Summary:** Confirmed the specification updates were already committed remotely.
+- **Files changed:** No project files; `prompts.md` recorded the request.
+
+### Entry 6
+- **Date and time:** 2026-12-02T14:30:40.536-07:00
+- **Verbatim prompt:** `Pull the latest changes from GitHub and summarize what my teammates changed since my last session.`
+- **Summary:** Pulled the latest specification and prompt-log updates and reviewed the changes.
+- **Files changed:** `spec.md`, `prompts.md`
+
+### Entry 7
+- **Date and time:** 2026-12-02T17:09:22.308-07:00
+- **Verbatim prompt:** `Pull the latest changes from GitHub and summarize what my teammates changed since my last session.`
+- **Summary:** Pulled and reviewed the remote update; it only added a prompt-log entry.
+- **Files changed:** `prompts.md`
+
+### Entry 8
+- **Date and time:** 2026-12-02T18:12:19.945-07:00
+- **Verbatim prompt:** `Pull the latest changes from GitHub and summarize what my teammates changed since my last session.`
+- **Summary:** Pulled specification and prompt-log updates and reviewed the commits.
+- **Files changed:** `spec.md`, `prompts.md`
+
+### Entry 9
+- **Date and time:** 2026-12-02T18:19:15.860-07:00
+- **Verbatim prompt:** `Pull the latest changes from GitHub and summarize what my teammates changed since my last session.`
+- **Summary:** Pulled the material-factor CSV reference, populated workbook, and updated specification.
+- **Files changed:** `Construction_Material_Carbon_Calculator_Populated.csv`, `Construction_Material_Carbon_Calculator_Populated.xlsx`, `spec.md`, `prompts.md`
+
+### Entry 10
+- **Date and time:** 2026-12-02T18:20:12.717-07:00
+- **Verbatim prompt:** `Pull the latest changes from GitHub and summarize what my teammates changed since my last session.`
+- **Summary:** Confirmed there were no new commits beyond the previously reviewed material-factor updates.
+- **Files changed:** No project files; `prompts.md` recorded the request.
+
+### Entry 11
+- **Date and time:** 2026-12-02T18:21:48.259-07:00
+- **Verbatim prompt:** `Read spec.md and review the design. Don't write any code. Point out any problems and suggest improvements.`
+- **Summary:** Reviewed the specification and CSV and prepared design feedback without changing the app or specification.
+- **Files changed:** No project files; `prompts.md` recorded the request.
+
+### Entry 12
+- **Date and time:** 2026-12-02T18:46:19.324-07:00
+- **Verbatim prompt:**
+```text
+We removed the other row from the CSV file and we want to take out the option for user to add their own data. Revise the spec to remove this option.
+
+Unit conversions:
+Make each material convertable to feet. If the unit is in another measurement, use the needed conversions to change them into feet.
+
+Transportation calculations:
+Convert the ton-km to miles using the necessary conversion factors. Find the factor and convert them. Distance means round trip.
+
+Environmental score range:
+Change the highest score range to be 6 points instead of 8. Make the necessary changes for the score system to work. Give the user an error / invalid if the land area is larger than the site area. If it's 50%, round up.
+
+Validation examples:
+Make the necessary changes so that the validation examples work. For example, change the units of lumber to match the units given for lumber in the CSV file. And correct any mispelling of any words in the validation and throuhgout the whole spec.
+
+Remove all erosion control in the spec.
+
+Fix all errors that are needing clarification to your best ability for the products and experience imporvements.
+
+Add a reasonable definition for a "high" transportation emission and see if it will work with them app.
+
+if the app cannot load the CSV file, then give a message "CSV file cannot load. Try reloading the file again."
+
+Make the necessary changes so that the CSV file works with the index.html. This may include making them companion files.
+```
+- **Summary:** Revised the specification for compatible unit conversions, round-trip transportation, a six-point environmental score, validation cases, CSV loading, and the 20% transportation recommendation threshold; removed the CSV's `Other` material row.
+- **Files changed:** `spec.md`, `Construction_Material_Carbon_Calculator_Populated.csv`, `prompts.md`
+
+### Entry 13
+- **Date and time:** 2026-12-02T18:58:07.421-07:00
+- **Verbatim prompt:**
+```text
+Read spec.md. Don't write any code. Add a Validation plan section that lists how we will check that the app does what the spec says: what to test, what should happen, and how we will know it worked. Include tests that try to break it. Make sure to create the index.html
+```
+- **Summary:** Added a detailed validation plan. The request both prohibited code and asked for `index.html`; implementation was deferred pending clarification.
+- **Files changed:** `spec.md`, `prompts.md`
+
+### Entry 14
+- **Date and time:** 2026-12-02T18:57:21-07:00 (related log commit; original prompt time unavailable)
+- **Verbatim prompt:** Unavailable. Prior log wording (not verbatim): “Confirmed the preference for a functional app after clarifying the conflicting no-code and index.html instructions.”
+- **Summary:** Implemented the CSV-backed calculator, material and transportation calculations, environmental screening, report generation, and input validation.
+- **Files changed:** `index.html`, `prompts.md`
+
+### Entry 15
+- **Date and time:** 2026-12-02T19:05:55.245-07:00
+- **Verbatim prompt:**
+```text
+What does that mean? Can you make it so it works for our browswer? Do what you need to
+```
+- **Summary:** Added a GitHub Pages deployment workflow and documented the required Pages setup after discovering Pages was not enabled.
+- **Files changed:** `.github/workflows/deploy-pages.yml`, `spec.md`, `prompts.md`
+
+### Entry 16
+- **Date and time:** 2026-12-02T19:11:56.362-07:00
+- **Verbatim prompt:**
+```text
+Add a Team workflow section to the spec saying what each one of us teammates contributed / will contribute.
+
+Camryn - Introduction screen of app. Starting the projects. Validation, platform, and out of scope parts of the spec
+
+Megan - The project inputs screen where user adds and edits their materials. Inputs and calculations for the spec.
+
+Annie - the report screen where the displayy of the report will show. Look and feel, and output secitons of the spec
+
+make it simple
+```
+- **Summary:** Added each teammate's assigned application screen and specification responsibilities.
+- **Files changed:** `spec.md`, `prompts.md`
+
+### Entry 17
+- **Date and time:** 2026-12-02T19:13:47.804-07:00
+- **Verbatim prompt:**
+```text
+Okay Commit these changes with the message "Met together as a group and each person helped with the spec, we just used one computer" and push them to GitHub.
+```
+- **Summary:** Confirmed the team workflow specification was already pushed and recorded the request in the prompt log.
+- **Files changed:** `prompts.md`
+
+### Entry 18
+- **Date and time:** 2026-12-02T20:44:15.035-07:00
+- **Verbatim prompt:** `launch the app`
+- **Summary:** The retained session has no assistant response or evidence of a file change for this request.
+- **Files changed:** None recorded
+
+### Entry 19
+- **Date and time:** 2026-12-04T15:11:06.815-07:00
+- **Verbatim prompt:** `Pull the latest changes from GitHub and summarize what my teammates changed since my last session.`
+- **Summary:** Pulled and confirmed the branch was up to date; no newer teammate commits were available.
+- **Files changed:** `prompts.md`
+
+### Entry 20
+- **Date and time:** 2026-12-04T15:25:16.624-07:00
+- **Verbatim prompt:**
+```text
+Right now we have one prompt log. Create one prompt log per team member in the form `prompt-logs/name`, each person Camryn, Annie, and Megan will have one and their name will be replaced with name in the prompt's name. Make sure it is complete through the project, with the required format (date and time, verbatim prompt, summary, files changed). Take out what is already existing in the prompts.md and move each prompt to the right person's prompt.md. For example, all of the ones that are Camryn, will go in prompt-logs/camryn, etc.
+```
+- **Summary:** Split the legacy prompt history into one file per teammate, preserved available dates and exact prompts, and marked unavailable historical wording/timestamps rather than inventing them.
+- **Files changed:** `prompts.md` (removed), `prompt-logs/camryn.md`, `prompt-logs/annie.md`, `prompt-logs/megan.md`
