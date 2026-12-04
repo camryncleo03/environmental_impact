@@ -363,16 +363,18 @@
             <label for="projectLocation">Project location in Utah</label>
             <select id="projectLocation">
               <option value="">Select a location</option>
-              <option>Salt Lake City</option><option>West Valley City</option><option>West Jordan</option>
-              <option>South Jordan</option><option>Sandy</option><option>Draper</option><option>Murray</option>
-              <option>Taylorsville</option><option>Herriman</option><option>Riverton</option><option>Lehi</option>
-              <option>American Fork</option><option>Pleasant Grove</option><option>Orem</option><option>Provo</option>
-              <option>Springville</option><option>Spanish Fork</option><option>Payson</option><option>Eagle Mountain</option>
-              <option>Saratoga Springs</option><option>Ogden</option><option>Layton</option><option>Clearfield</option>
-              <option>Bountiful</option><option>Farmington</option><option>Logan</option><option>Brigham City</option>
-              <option>Tooele</option><option>Heber City</option><option>Park City</option><option>Vernal</option>
-              <option>Price</option><option>Moab</option><option>Cedar City</option><option>St. George</option>
-              <option>Washington</option><option>Hurricane</option><option>Other</option>
+              <option>American Fork</option><option>Bountiful</option><option>Brigham City</option>
+              <option>Cedar City</option><option>Clearfield</option><option>Draper</option>
+              <option>Eagle Mountain</option><option>Farmington</option><option>Heber City</option>
+              <option>Herriman</option><option>Hurricane</option><option>Layton</option>
+              <option>Lehi</option><option>Logan</option><option>Moab</option><option>Murray</option>
+              <option>Ogden</option><option>Orem</option><option>Other</option><option>Park City</option>
+              <option>Payson</option><option>Pleasant Grove</option><option>Price</option><option>Provo</option>
+              <option>Riverton</option><option>Salt Lake City</option><option>Sandy</option>
+              <option>Saratoga Springs</option><option>South Jordan</option><option>Spanish Fork</option>
+              <option>Springville</option><option>St. George</option><option>Taylorsville</option>
+              <option>Tooele</option><option>Vernal</option><option>Washington</option>
+              <option>West Jordan</option><option>West Valley City</option>
             </select>
           </div>
           <div class="field full">
@@ -423,22 +425,23 @@
             <label for="landType">Existing land type</label>
             <select id="landType" required>
               <option value="">Select land type</option>
-              <option>Previously Developed Land</option><option>Grassland</option><option>Forested Land</option>
-              <option>Agricultural Land</option><option>Desert/Shrubland</option><option>Wetland</option><option>Other</option>
+              <option>Agricultural Land</option><option>Desert/Shrubland</option><option>Forested Land</option>
+              <option>Grassland</option><option>Other</option><option>Previously Developed Land</option>
+              <option>Wetland</option>
             </select>
             <span class="field-error" aria-live="polite"></span>
           </div>
           <div class="field">
             <label for="waterway">Is the project within 300 feet of a waterway or wetland?</label>
             <select id="waterway" required>
-              <option value="">Select an answer</option><option>Yes</option><option>No</option><option>Unknown</option>
+              <option value="">Select an answer</option><option>No</option><option>Unknown</option><option>Yes</option>
             </select>
             <span class="field-error" aria-live="polite"></span>
           </div>
           <div class="field">
             <label for="vegetation">Will trees or vegetation be removed?</label>
             <select id="vegetation" required>
-              <option value="">Select an answer</option><option>Yes</option><option>No</option><option>Unknown</option>
+              <option value="">Select an answer</option><option>No</option><option>Unknown</option><option>Yes</option>
             </select>
             <span class="field-error" aria-live="polite"></span>
           </div>
@@ -646,7 +649,8 @@
       }
 
       function addOptions(select, values) {
-        for (const value of values) {
+        const sortedValues = [...values].sort((left, right) => left.localeCompare(right, "en"));
+        for (const value of sortedValues) {
           const option = document.createElement("option");
           option.value = value;
           option.textContent = value;

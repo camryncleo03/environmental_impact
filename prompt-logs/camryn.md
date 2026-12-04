@@ -171,3 +171,9 @@ Right now we have one prompt log. Create one prompt log per team member in the f
 ```
 - **Summary:** Split the legacy prompt history into one file per teammate, preserved available dates and exact prompts, and marked unavailable historical wording/timestamps rather than inventing them.
 - **Files changed:** `prompts.md` (removed), `prompt-logs/camryn.md`, `prompt-logs/annie.md`, `prompt-logs/megan.md`
+
+### Entry 21
+- **Date and time:** 2026-12-04T15:36:20.265-07:00
+- **Verbatim prompt:** `Make sure each of the cities under the project location in Utah are in alphabetical order. Make each type of material and everything with dropdowns alphabetical order as well.`
+- **Summary:** Alphabetized the project location and environmental dropdowns, and sorted CSV-backed types, products, quantity units, and transportation methods when their options are added; verified the rendered choices in the local browser.
+- **Files changed:** `index.html`, `spec.md`, `prompt-logs/camryn.md`

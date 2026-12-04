@@ -9,13 +9,14 @@ This will be a web app to measure carbon emission output and local environmental
 ### Project information
 
 - Project name: text
-- Project location in Utah: dropdown (Salt Lake City, West Valley City, West Jordan, South Jordan, Sandy, Draper, Murray, Taylorsville, Herriman, Riverton, Lehi, American Fork, Pleasant Grove, Orem, Provo, Springville, Spanish Fork, Payson, Eagle Mountain, Saratoga Springs, Ogden, Layton, Clearfield, Bountiful, Farmington, Logan, Brigham City, Tooele, Heber City, Park City, Vernal, Price, Moab, Cedar City, St. George, Washington, Hurricane, Other)
+- Project location in Utah: dropdown (American Fork, Bountiful, Brigham City, Cedar City, Clearfield, Draper, Eagle Mountain, Farmington, Heber City, Herriman, Hurricane, Layton, Lehi, Logan, Moab, Murray, Ogden, Orem, Other, Park City, Payson, Pleasant Grove, Price, Provo, Riverton, Salt Lake City, Sandy, Saratoga Springs, South Jordan, Spanish Fork, Springville, St. George, Taylorsville, Tooele, Vernal, Washington, West Jordan, West Valley City)
 - Project description: text
 
 ### Material information
 
 - Users can add multiple materials with an "Add Material" button. Each material can be edited or removed and has its own quantity and transportation details.
 - Material type, product, emission factor, and reference unit are loaded from `Construction_Material_Carbon_Calculator_Populated.csv`. The available material and product choices must match CSV rows; there is no "Other" material, custom material, or user-entered emission factor.
+- Display every dropdown's choices in alphabetical order, with its instructional placeholder (if any) remaining first. This applies to CSV-backed material types and products, compatible quantity units, transportation methods, project locations, land types, and environmental answers.
 - The unit selector only offers units dimensionally compatible with the selected product and its CSV reference unit. The selected CSV reference unit is shown next to the factor.
 - Convert compatible length, area, and volume quantities through feet-based units before converting to the CSV reference unit: 1 yd = 3 ft, 1 yd² = 9 ft², 1 yd³ = 27 ft³, and 1 board foot = 1/12 ft³. Convert mass only to mass (1 US short ton = 2,000 lb), and count only to count. Mass and piece quantities cannot be converted to feet without product-specific density or dimensions, which are not provided; do not guess or allow incompatible conversions.
 - Material quantity must be non-negative. A missing material or missing quantity is invalid and must be identified to the user. A quantity of zero is valid and adds zero emissions.
@@ -25,7 +26,7 @@ This will be a web app to measure carbon emission output and local environmental
 - Each material has a transportation weight, round-trip distance, and transportation method.
 - Transportation weight is entered in US short tons. Calculate it from quantity only when a documented product-specific weight conversion is available; otherwise require the user to enter it. Do not infer mass from length, area, volume, or piece count without a documented conversion.
 - Round-trip distance is entered in miles. The entered distance already includes the return trip and must not be doubled again.
-- Transportation methods: Semi-Truck, Flatbed Truck, Dump Truck, Delivery Truck, Freight Train.
+- Transportation methods: Delivery Truck, Dump Truck, Flatbed Truck, Freight Train, Semi-Truck.
 - The validation factor of 0.2 kg CO₂e per metric tonne-kilometer converts to 0.2919944636 kg CO₂e per US short-ton-mile:
   `0.2 × 0.90718474 metric tonnes per US short ton × 1.609344 kilometers per mile`.
 - Use 0.2919944636 kg CO₂e per US short-ton-mile as the app's generic screening factor for the listed methods. The selected method is shown in the report but does not change the calculation because this specification does not define method-specific factors. Label the factor as a generic estimate, not a measured carrier value.
@@ -36,9 +37,9 @@ This will be a web app to measure carbon emission output and local environmental
 
 - Total site area: number in square feet; must be greater than zero.
 - Area of disturbed land: number in square feet; must be between zero and the total site area. If it exceeds the site area, mark the form invalid and show an error.
-- Existing land type: dropdown (Previously Developed Land, Grassland, Forested Land, Agricultural Land, Desert/Shrubland, Wetland, Other).
-- Is the project within 300 feet of a waterway or wetland?: dropdown (Yes, No, Unknown).
-- Will trees or vegetation be removed?: dropdown (Yes, No, Unknown).
+- Existing land type: dropdown (Agricultural Land, Desert/Shrubland, Forested Land, Grassland, Other, Previously Developed Land, Wetland).
+- Is the project within 300 feet of a waterway or wetland?: dropdown (No, Unknown, Yes).
+- Will trees or vegetation be removed?: dropdown (No, Unknown, Yes).
 
 
 ## Calculations
