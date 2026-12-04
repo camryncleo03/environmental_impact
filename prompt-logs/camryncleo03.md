@@ -1,6 +1,6 @@
 # Camryn Prompt Log
 
-Entries are kept in the old prompt-log order. Exact prompts and submission times are used when retained session history provides them. Older entries in `prompts.md` did not preserve original prompt text or submission times; for those entries, the prior "Asked" wording is retained as a paraphrase and the timestamp is the related log commit time. These are identified explicitly rather than presented as verbatim prompts.
+This is Camryn Cleo Marshall's individual log at `prompt-logs/camryncleo03.md`. New requests are recorded verbatim with their submission time, summary, and files changed, including requests that do not result in application-code changes. Some imported legacy entries came from `prompts.md`, which did not preserve every original prompt or timestamp; those entries are explicitly marked as paraphrased or unavailable rather than presented as verbatim.
 
 ## Project history
 
@@ -290,10 +290,114 @@ Do not unnecessarily rewrite the existing JavaScript. Only fix issues you can id
 - **Files changed:** `prompt-logs/camryn.md`
 
 ### Entry 27
+- **Date and time:** 2026-12-04T15:59:33.628-07:00
+- **Verbatim prompt:**
+```text
+Please review the updated homepage of THE GREEN MACHINE as if you were a first-time user.
+Evaluate:
+- Whether the purpose of the app is immediately clear.
+- Whether the homepage explains what the app does.
+- Whether the three steps are easy to understand.
+- Whether the page feels professional and visually balanced.
+- Whether the page is too crowded or contains unnecessary information.
+- Whether the design works on desktop and mobile screens.
+- Whether all text is readable and the buttons are easy to use.
+- Identify any remaining improvements you recommend.
+
+Do not make changes yet. Give me a short list of your findings so I can review them first.
+```
+- **Summary:** Reviewed the homepage as a first-time user at desktop and mobile sizes; found the purpose and steps clear, with repetition in the feature highlights and a mobile-header polish opportunity. No application changes were made.
+- **Files changed:** None
+
+### Entry 28
+- **Date and time:** 2026-12-04T16:02:54.451-07:00
+- **Verbatim prompt:**
+```text
+Okay now review the homepage for accessibility and responsive design.
+
+Check:
+- Text contrast and readability.
+- Heading structure and semantic HTML.
+- Keyboard navigation and visible focus indicators.
+- Whether buttons have clear labels.
+- Whether the layout works on mobile, tablet, and desktop screens.
+- Whether animations respect the prefers-reduced-motion setting.
+- Whether decorative icons and graphics are appropriately hidden from screen readers.
+Please identify any problems and recommend fixes. Do not change unrelated parts of the application.
+```
+- **Summary:** Reviewed homepage contrast, structure, keyboard focus, responsive layouts, reduced motion, and decorative graphics. Recommended increasing the low-contrast gold focus outline; made no code changes.
+- **Files changed:** None
+
+### Entry 29
+- **Date and time:** 2026-12-04T16:08:58.650-07:00
+- **Verbatim prompt:**
+```text
+Great now test the changes made to the homepage and project-start flow.
+
+Review the relevant validation cases in spec.md.
+
+Check:
+1. The homepage loads correctly.
+2. All homepage sections display correctly.
+3. The Start a New Project button works.
+4. The user can navigate between the homepage and project input screen.
+5. Starting a new project resets the previous project data as intended.
+6. The layout works on desktop and mobile.
+7. No existing functionality on the other screens has been broken.
+Please report which checks passed, which failed, and anything that still needs manual testing.
+
+Do not claim a test passed unless you actually performed it.
+```
+- **Summary:** Browser-tested homepage/project navigation, reset behavior, responsive layouts, and project/report smoke flows locally. The materials-only and transportation fixtures matched expected emissions; the deployed Pages site and several broader validation cases remained untested at that time.
+- **Files changed:** None
+
+### Entry 30
+- **Date and time:** 2026-12-04T16:13:48.064-07:00
+- **Verbatim prompt:** `okay i made the change to GitHub Actions, can you try again now?`
+- **Summary:** Checked the Pages URL and Actions runs. No new run had started and the URL still returned 404; explained that the settings change did not trigger a deployment.
+- **Files changed:** None
+
+### Entry 31
+- **Date and time:** 2026-12-04T16:16:51.145-07:00
+- **Verbatim prompt:** `how do i run workflow?`
+- **Summary:** Provided the GitHub Actions steps to run the Pages workflow manually on `main`.
+- **Files changed:** None
+
+### Entry 32
+- **Date and time:** 2026-12-04T16:17:58.465-07:00
+- **Verbatim prompt:** `okay its green`
+- **Summary:** Verified the successful Pages workflow and deployed homepage; checked the start flow and CSV-backed material calculation on the live site.
+- **Files changed:** None
+
+### Entry 33
+- **Date and time:** 2026-12-04T16:20:00.544-07:00
+- **Verbatim prompt:**
+```text
+Okay now fix the web app so it doesn't show 404 error. Please do what you need to, to fix it. Show a list of what you did after performing the task.
+```
+- **Summary:** Rechecked the deployed root and direct `index.html` URL; both loaded the app. Identified the shared 404 tab as the signed-out GitHub Settings page, not the web app. No application changes were made.
+- **Files changed:** None
+
+### Entry 34
 - **Date and time:** 2026-12-04T16:31:00.823-07:00
 - **Verbatim prompt:**
 ```text
 Commit these changes and push them to GitHub.
 ```
 - **Summary:** Checked the tagged `AGENTS.md` and repository status. The guidance file was already committed, and the worktree had no pending application changes.
-- **Files changed:** `prompt-logs/camryn.md`
+- **Files changed:** `prompt-logs/camryn.md` (renamed to `prompt-logs/camryncleo03.md`)
+
+### Entry 35
+- **Date and time:** 2026-12-04T16:37:57.663-07:00
+- **Verbatim prompt:**
+```text
+Please review AGENTS.md and confirm that you are following the individual prompt logging requirements for this project.
+
+My work must be recorded in prompt-logs/<my-github-username>.md.
+
+Please verify that you are logging every prompt verbatim, including prompts that do not result in code changes, and that you only modify my individual prompt log.
+
+Do not modify anyone else's prompt log.
+```
+- **Summary:** Reviewed `AGENTS.md` and found that the existing Camryn log used a display-name filename and omitted several recent prompts. Moved only Camryn's log to the GitHub username path and recorded the retained missing prompts verbatim.
+- **Files changed:** `prompt-logs/camryn.md` (renamed to `prompt-logs/camryncleo03.md`)
