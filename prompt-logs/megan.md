@@ -123,3 +123,86 @@ Entries are kept in the old prompt-log order. The old `prompts.md` did not prese
 - **Verbatim prompt:** Unavailable. Prior log wording (not verbatim): “Pull the most recent changes from GitHub.”
 - **Summary:** Pulled the app implementation, Pages workflow, and revised specification while resolving an end-of-file conflict without dropping remote content.
 - **Files changed:** `index.html`, `Construction_Material_Carbon_Calculator_Populated.csv`, `.github/workflows/deploy-pages.yml`, `spec.md`, `prompts.md`
+
+### Entry 21
+- **Date and time:** 2026-12-06T07:42:00-07:00
+- **Verbatim prompt:** “pull the latest changes from github”
+- **Summary:** Fast-forwarded `main` to the latest GitHub commit, including the updated app, specification, and prompt logs.
+- **Files changed:** `index.html`, `spec.md`, `prompt-logs/annie.md`, `prompt-logs/camryncleo03.md`, `prompt-logs/megan.md`, `prompts.md`
+
+### Entry 22
+- **Date and time:** 2026-12-06T07:43:50-07:00
+- **Verbatim prompt:** “On project input page change it so all words describing what to enter start with a capital letter”
+- **Summary:** Changed project-input headings, labels, helper text, prompts, and material validation messages to title case.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Yes; static verification passed. Browser behavior checks were not run after browser automation was declined.
+
+### Entry 23
+- **Date and time:** 2026-12-06T07:46:55-07:00
+- **Verbatim prompt:** “In the project details section project name and project location are slightly out of line. Can you make the input boxes line up”
+- **Summary:** Kept the optional hint beside the Project Name label in the Project Details section, aligning its input with the Project Location input.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Yes; static HTML and layout-rule checks passed. Browser visual validation was not run after browser automation was declined.
+
+### Entry 24
+- **Date and time:** 2026-12-06T07:50:36-07:00
+- **Verbatim prompt:** “when they add a location in utah could you create an image of utah with a pin in it showing where the project is”
+- **Summary:** Added an inline Utah map that shows an approximate city-center pin for selected locations and explains when a pin cannot be placed for “Other.”
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Yes; HTML and city-coordinate coverage checks passed, and the local app reloaded with material data loaded. The location-selection interaction was not exercised in the browser.
+
+### Entry 25
+- **Date and time:** 2026-12-06T07:54:50-07:00
+- **Verbatim prompt:** “Can you center the image of utah and to the left of it under the project name put the project name bolded and in capital letters and below the name in a smaller font put the project description”
+- **Summary:** Centered the Utah map and added a live project summary to its left, with the project name bold and uppercase and the description in smaller text.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Yes; static layout checks passed and the local app reloaded with material data loaded. The preview interaction was not exercised in the browser.
+
+### Entry 26
+- **Date and time:** 2026-12-06T07:57:19-07:00
+- **Verbatim prompt:** “I'm not seeing the pin on the map when i select a location”
+- **Summary:** Fixed SVG pin visibility by removing or setting the SVG element's `hidden` attribute directly instead of assigning the HTML-only `hidden` property.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Partially; the fix passed static checks and the app reloaded with material data loaded. The selected-location interaction was not exercised in the browser.
+
+### Entry 27
+- **Date and time:** 2026-12-06T08:01:08-07:00
+- **Verbatim prompt:** “make the color of the image of utah an brownish orange color that would match well with the colors throughout the app”
+- **Summary:** Changed the Utah map to a muted clay-orange fill with a darker matching outline.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Yes; color-token and patch checks passed, and the local app reloaded with material data loaded.
+
+### Entry 28
+- **Date and time:** 2026-12-06T08:05:49-07:00
+- **Verbatim prompt:** “based on what transportation method is selected on the right side of that box below the round trip distance can you add a graphic of that transportation method”
+- **Summary:** Added a matching inline vehicle or train graphic beside the transportation-method selector; changing the selector updates the graphic and its accessible label.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Partially; HTML, method coverage, and selection-handler checks passed, and the local app loaded. The selector interaction was not exercised in the browser.
+
+### Entry 29
+- **Date and time:** 2026-12-06T08:11:46-07:00
+- **Verbatim prompt:** “on the semitruck graphic make the lead cab car portion more square like and move the wheel under the cab to the back of the cab and move the back wheel of the trailer further back. Do the same thing for the delivery truck graphic but also make the trailer portion a little bit shorter. Adjust the cab of the dump truck the same as the other trucks. Make it yello. and move all of the whells back a little bit. make similar changes to the flatbed truck as the other trucks. The freight train does not look like a freight train. Reevaluate that graphic”
+- **Summary:** Squared the truck cabs, shortened the delivery truck body, set the dump-truck cab to yellow, shifted truck wheels back, and redrew the freight train with freight cars and rails.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Yes; HTML and SVG parsing, graphics coverage, and patch checks passed. The local app loaded; selector behavior was not retested in the browser.
+
+### Entry 30
+- **Date and time:** 2026-12-06T08:54:04-07:00
+- **Verbatim prompt:** “for transportation method have the default be select a method and for the freight train gaphic have the engine on the right side”
+- **Summary:** Removed the default Semi-Truck selection so each row starts at “Select A Method,” and moved the freight locomotive to the right of the freight cars.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Yes; HTML/SVG parsing, default-option checks, and train orientation checks passed. The local app reloaded with material data loaded.
+
+### Entry 31
+- **Date and time:** 2026-12-06T08:55:50-07:00
+- **Verbatim prompt:** “when at the default select a method for transportation method leave the graphic area empty with no words or descriptions”
+- **Summary:** Removed the placeholder text and accessible image description while no transportation method is selected; selected methods still reveal their graphic and label.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Yes; checks confirmed the unselected state has no graphic text or image label and selected methods still reveal their icons. The local app reloaded successfully.
+
+### Entry 32
+- **Date and time:** 2026-12-06T08:56:58-07:00
+- **Verbatim prompt:** “now commit and push all changes to github”
+- **Summary:** Committed and pushed all pending project-input visual updates and prompt-log entries.
+- **Files changed:** `index.html`, `prompt-logs/megan.md`
+- **Worked:** Pending commit and push.

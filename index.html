@@ -17,6 +17,8 @@
       --green-dark: #155734;
       --green-soft: #e7f2e9;
       --gold: #f2c96d;
+      --map-clay: #d7a170;
+      --map-clay-dark: #9a5e32;
       --red: #a43e37;
       --red-soft: #fff0ed;
       --shadow: 0 16px 40px rgba(24, 60, 43, .08);
@@ -301,7 +303,32 @@
       font-weight: 720;
     }
 
+    .panel[aria-labelledby="projectDetailsTitle"] .field label .field-hint {
+      display: inline;
+      margin: 0 0 0 .25rem;
+    }
+
     .field-hint { display: block; margin-top: .3rem; color: var(--muted); font-size: .83rem; }
+    .location-map { margin: .75rem 0 0; text-align: center; }
+    .location-map svg { display: block; width: 100%; max-width: 9rem; height: auto; margin: 0 auto .35rem; }
+    .utah-map-shape { fill: var(--map-clay); stroke: var(--map-clay-dark); stroke-width: 3; stroke-linejoin: round; }
+    .location-pin { fill: var(--red); filter: drop-shadow(0 2px 2px rgba(24, 60, 43, .25)); }
+    .location-pin circle { fill: #fff; }
+    .location-map figcaption { color: var(--muted); font-size: .83rem; }
+    .project-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .project-overview.has-summary { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .project-summary { grid-column: 1; min-width: 0; }
+    .project-summary p { margin: 0; }
+    .project-name-preview { overflow-wrap: anywhere; font-weight: 800; text-transform: uppercase; }
+    .project-description-preview { margin-top: .4rem !important; color: var(--muted); font-size: .88rem; }
+    .project-overview .location-map { grid-column: 1; justify-self: center; width: 9rem; max-width: 100%; margin: 0; }
+    .project-overview.has-summary .location-map { grid-column: 2; }
     input, select, textarea {
       width: 100%;
       min-height: 2.7rem;
@@ -342,6 +369,16 @@
     .material-card legend { padding: 0 .4rem; font-weight: 800; }
     .material-card .remove-button { position: absolute; top: .55rem; right: .6rem; }
     .material-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1rem; }
+    .transport-graphic { display: flex; min-height: 5rem; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; text-align: center; }
+    .transport-graphic-svg { display: block; width: 100%; max-width: 13rem; height: auto; }
+    .transport-body, .transport-load { fill: var(--map-clay); stroke: var(--map-clay-dark); stroke-width: 3; stroke-linejoin: round; }
+    .transport-load { fill: var(--gold); }
+    .transport-cab { fill: var(--green-soft); stroke: var(--green-dark); stroke-width: 3; stroke-linejoin: round; }
+    .transport-dump-cab { fill: var(--gold); stroke: var(--green-dark); stroke-width: 3; stroke-linejoin: round; }
+    .transport-window { fill: #fff; stroke: var(--green-dark); stroke-width: 2; stroke-linejoin: round; }
+    .transport-wheel { fill: var(--ink); stroke: #fff; stroke-width: 2; }
+    .transport-detail { fill: none; stroke: var(--green-dark); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .transport-graphic-label { color: var(--muted); font-size: .82rem; font-weight: 700; }
     .factor-note, .row-preview { color: var(--muted); font-size: .88rem; }
     .row-preview { margin: .5rem 0 0; font-weight: 650; }
     .actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; margin-top: 1.25rem; }
@@ -415,6 +452,9 @@
       .feature-highlight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
       .feature-highlight { min-height: 0; padding: .75rem; font-size: .86rem; }
       .form-grid, .material-grid, .report-grid { grid-template-columns: 1fr; }
+      .project-overview.has-summary { grid-template-columns: 1fr; }
+      .project-overview.has-summary .location-map { grid-column: 1; grid-row: 1; }
+      .project-overview.has-summary .project-summary { grid-column: 1; grid-row: 2; }
       .report-card.wide, .field.full { grid-column: auto; }
       .screen-heading { display: block; }
       .screen-heading .button { margin-top: .75rem; }
@@ -519,29 +559,29 @@
 
     <section class="screen" id="projectScreen" aria-labelledby="projectTitle" hidden>
       <ol class="progress" aria-label="Project steps">
-        <li aria-current="step">Project inputs</li>
-        <li>Environmental information</li>
+        <li aria-current="step">Project Inputs</li>
+        <li>Environmental Information</li>
         <li>Report</li>
       </ol>
       <div class="screen-heading">
         <div>
-          <p class="eyebrow">Project inputs</p>
-          <h1 id="projectTitle">Tell us about the project</h1>
-          <p>Add one or more materials. Each product's emission factor and reference unit come from the companion CSV.</p>
+          <p class="eyebrow">Project Inputs</p>
+          <h1 id="projectTitle">Tell Us About The Project</h1>
+          <p>Add One Or More Materials. Each Product's Emission Factor And Reference Unit Come From The Companion CSV.</p>
         </div>
       </div>
       <div class="error-summary" id="projectErrors" role="alert" tabindex="-1" hidden></div>
       <section class="panel" aria-labelledby="projectDetailsTitle">
-        <h2 id="projectDetailsTitle">Project details</h2>
+        <h2 id="projectDetailsTitle">Project Details</h2>
         <div class="form-grid">
           <div class="field">
-            <label for="projectName">Project name <span class="field-hint">Optional</span></label>
+            <label for="projectName">Project Name <span class="field-hint">Optional</span></label>
             <input id="projectName" type="text" autocomplete="organization">
           </div>
           <div class="field">
-            <label for="projectLocation">Project location in Utah</label>
+            <label for="projectLocation">Project Location In Utah</label>
             <select id="projectLocation">
-              <option value="">Select a location</option>
+              <option value="">Select A Location</option>
               <option>American Fork</option><option>Bountiful</option><option>Brigham City</option>
               <option>Cedar City</option><option>Clearfield</option><option>Draper</option>
               <option>Eagle Mountain</option><option>Farmington</option><option>Heber City</option>
@@ -557,20 +597,94 @@
             </select>
           </div>
           <div class="field full">
-            <label for="projectDescription">Project description <span class="field-hint">Optional</span></label>
+            <label for="projectDescription">Project Description <span class="field-hint">Optional</span></label>
             <textarea id="projectDescription"></textarea>
           </div>
+        </div>
+        <div class="project-overview" id="projectOverview" hidden>
+          <div class="project-summary" id="projectSummary" hidden aria-live="polite">
+            <p class="project-name-preview" id="projectNamePreview"></p>
+            <p class="project-description-preview" id="projectDescriptionPreview"></p>
+          </div>
+          <figure class="location-map" id="locationMap" hidden aria-live="polite">
+            <svg viewBox="0 0 300 320" role="img" aria-labelledby="locationMapTitle locationMapDescription">
+              <title id="locationMapTitle">Utah Project Location Map</title>
+              <desc id="locationMapDescription">A map of Utah with no city selected.</desc>
+              <path class="utah-map-shape" d="M30 20H174V76H270V300H30Z"></path>
+              <g class="location-pin" id="locationPin" hidden>
+                <path d="M0 0C-3-4-12-13-12-20A12 12 0 1 1 12-20C12-13 3-4 0 0Z"></path>
+                <circle cy="-20" r="4"></circle>
+              </g>
+            </svg>
+            <figcaption id="locationMapCaption"></figcaption>
+          </figure>
         </div>
       </section>
       <section class="panel" aria-labelledby="materialsTitle">
         <h2 id="materialsTitle">Materials</h2>
-        <p class="section-intro">Choose a listed product. Units that cannot be converted safely are not offered.</p>
+        <p class="section-intro">Choose A Listed Product. Units That Cannot Be Converted Safely Are Not Offered.</p>
         <div class="materials-list" id="materialsList"></div>
-        <button class="button secondary" type="button" id="addMaterialButton">Add material</button>
+        <button class="button secondary" type="button" id="addMaterialButton">Add Material</button>
+        <template id="transportGraphicTemplate">
+          <svg class="transport-graphic-svg" viewBox="0 0 220 96" aria-hidden="true">
+            <g data-method-graphic="Semi-Truck" hidden="">
+              <rect class="transport-body" x="12" y="30" width="120" height="36" rx="2"></rect>
+              <path class="transport-cab" d="M132 28h31l21 20v18h-52z"></path>
+              <path class="transport-window" d="M166 34l13 13h-13z"></path>
+              <path class="transport-detail" d="M22 40h100M22 48h100M22 56h100"></path>
+              <circle class="transport-wheel" cx="38" cy="69" r="10"></circle>
+              <circle class="transport-wheel" cx="108" cy="69" r="10"></circle>
+              <circle class="transport-wheel" cx="153" cy="69" r="10"></circle>
+            </g>
+            <g data-method-graphic="Flatbed Truck" hidden="">
+              <rect class="transport-load" x="24" y="29" width="30" height="25"></rect>
+              <rect class="transport-load" x="58" y="37" width="42" height="17"></rect>
+              <rect class="transport-load" x="104" y="26" width="28" height="28"></rect>
+              <path class="transport-body" d="M18 56h122v9H18z"></path>
+              <path class="transport-cab" d="M140 28h28l20 20v18h-48z"></path>
+              <path class="transport-window" d="M171 34l12 13h-12z"></path>
+              <circle class="transport-wheel" cx="43" cy="69" r="10"></circle>
+              <circle class="transport-wheel" cx="108" cy="69" r="10"></circle>
+              <circle class="transport-wheel" cx="154" cy="69" r="10"></circle>
+            </g>
+            <g data-method-graphic="Dump Truck" hidden="">
+              <path class="transport-load" d="M20 33h92l-12 30H20z"></path>
+              <path class="transport-detail" d="M30 42h66M27 51h63"></path>
+              <path class="transport-dump-cab" d="M120 28h32l20 20v18h-52z"></path>
+              <path class="transport-window" d="M155 34l13 13h-13z"></path>
+              <circle class="transport-wheel" cx="41" cy="69" r="10"></circle>
+              <circle class="transport-wheel" cx="99" cy="69" r="10"></circle>
+              <circle class="transport-wheel" cx="148" cy="69" r="10"></circle>
+            </g>
+            <g data-method-graphic="Delivery Truck" hidden="">
+              <rect class="transport-body" x="22" y="27" width="98" height="39" rx="2"></rect>
+              <path class="transport-cab" d="M120 28h33l22 20v18h-55z"></path>
+              <path class="transport-window" d="M157 34l13 13h-13z"></path>
+              <path class="transport-detail" d="M35 39h69M35 49h69"></path>
+              <circle class="transport-wheel" cx="45" cy="69" r="10"></circle>
+              <circle class="transport-wheel" cx="105" cy="69" r="10"></circle>
+              <circle class="transport-wheel" cx="151" cy="69" r="10"></circle>
+            </g>
+            <g data-method-graphic="Freight Train" hidden="">
+              <rect class="transport-load" x="14" y="36" width="52" height="29" rx="2"></rect>
+              <rect class="transport-body" x="72" y="36" width="52" height="29" rx="2"></rect>
+              <path class="transport-body" d="M132 42h13V27h31v15h13l16 15v8h-73z"></path>
+              <path class="transport-window" d="M151 32h20v11h-20z"></path>
+              <path class="transport-detail" d="M24 42v17M36 42v17M48 42v17M82 42v17M94 42v17M106 42v17M10 80h200M10 88h200M20 78v12M45 78v12M70 78v12M95 78v12M120 78v12M145 78v12M170 78v12M195 78v12"></path>
+              <circle class="transport-wheel" cx="23" cy="70" r="7"></circle>
+              <circle class="transport-wheel" cx="57" cy="70" r="7"></circle>
+              <circle class="transport-wheel" cx="81" cy="70" r="7"></circle>
+              <circle class="transport-wheel" cx="115" cy="70" r="7"></circle>
+              <circle class="transport-wheel" cx="144" cy="70" r="8"></circle>
+              <circle class="transport-wheel" cx="174" cy="70" r="8"></circle>
+              <circle class="transport-wheel" cx="197" cy="70" r="8"></circle>
+            </g>
+          </svg>
+        </template>
       </section>
       <div class="actions">
         <button class="button secondary" type="button" id="homeFromProject">Home</button>
-        <button class="button" type="button" id="toEnvironmentButton">Continue to environmental information</button>
+        <button class="button" type="button" id="toEnvironmentButton">Continue To Environmental Information</button>
       </div>
     </section>
 
@@ -683,6 +797,45 @@
         "Pounds (lbs)": { dimension: "mass", toBase: 1 },
         "Tons (US short tons)": { dimension: "mass", toBase: 2000 },
         "Pieces (each)": { dimension: "count", toBase: 1 }
+      };
+      const locationCoordinates = {
+        "American Fork": [-111.795, 40.376],
+        "Bountiful": [-111.88, 40.89],
+        "Brigham City": [-112.016, 41.51],
+        "Cedar City": [-113.06, 37.677],
+        "Clearfield": [-112.03, 41.11],
+        "Draper": [-111.86, 40.524],
+        "Eagle Mountain": [-111.99, 40.31],
+        "Farmington": [-111.89, 40.98],
+        "Heber City": [-111.41, 40.506],
+        "Herriman": [-112.032, 40.515],
+        "Hurricane": [-113.29, 37.175],
+        "Layton": [-111.97, 41.06],
+        "Lehi": [-111.85, 40.39],
+        "Logan": [-111.83, 41.736],
+        "Moab": [-109.55, 38.573],
+        "Murray": [-111.89, 40.666],
+        "Ogden": [-111.97, 41.223],
+        "Orem": [-111.695, 40.296],
+        "Park City": [-111.497, 40.646],
+        "Payson": [-111.73, 40.044],
+        "Pleasant Grove": [-111.739, 40.365],
+        "Price": [-110.81, 39.599],
+        "Provo": [-111.66, 40.234],
+        "Riverton": [-111.94, 40.52],
+        "Salt Lake City": [-111.891, 40.76],
+        "Sandy": [-111.89, 40.56],
+        "Saratoga Springs": [-111.9, 40.37],
+        "South Jordan": [-111.93, 40.56],
+        "Spanish Fork": [-111.65, 40.11],
+        "Springville": [-111.61, 40.165],
+        "St. George": [-113.58, 37.1],
+        "Taylorsville": [-111.94, 40.67],
+        "Tooele": [-112.3, 40.53],
+        "Vernal": [-109.53, 40.45],
+        "Washington": [-113.51, 37.13],
+        "West Jordan": [-111.94, 40.61],
+        "West Valley City": [-112, 40.69]
       };
 
       const $ = (selector, root = document) => root.querySelector(selector);
@@ -848,6 +1001,23 @@
         return input;
       }
 
+      function updateTransportGraphic(method, graphic) {
+        $$("[data-method-graphic]", graphic).forEach(item => {
+          if (item.dataset.methodGraphic === method) item.removeAttribute("hidden");
+          else item.setAttribute("hidden", "");
+        });
+        const label = $("[data-role='transport-graphic-label']", graphic);
+        if (!method) {
+          graphic.removeAttribute("role");
+          graphic.removeAttribute("aria-label");
+          label.textContent = "";
+          return;
+        }
+        graphic.setAttribute("role", "img");
+        graphic.setAttribute("aria-label", `${method} Transportation Graphic`);
+        label.textContent = method;
+      }
+
       function addMaterialRow() {
         const index = nextMaterialId;
         nextMaterialId += 1;
@@ -870,11 +1040,11 @@
         const grid = document.createElement("div");
         grid.className = "material-grid";
 
-        const category = makeSelect(`material-type-${index}`, "Select a material type");
+        const category = makeSelect(`material-type-${index}`, "Select A Material Type");
         category.dataset.role = "type";
         addOptions(category, [...new Set(products.map(product => product.type))]);
 
-        const product = makeSelect(`material-product-${index}`, "Select a product");
+        const product = makeSelect(`material-product-${index}`, "Select A Product");
         product.dataset.role = "product";
         product.disabled = true;
 
@@ -882,7 +1052,7 @@
         quantity.required = true;
         quantity.dataset.role = "quantity";
 
-        const unit = makeSelect(`material-unit-${index}`, "Select a unit");
+        const unit = makeSelect(`material-unit-${index}`, "Select A Unit");
         unit.dataset.role = "unit";
         unit.disabled = true;
 
@@ -894,64 +1064,75 @@
         distance.value = "0";
         distance.dataset.role = "distance";
 
-        const method = makeSelect(`material-method-${index}`, "Select a method");
+        const method = makeSelect(`material-method-${index}`, "Select A Method");
         method.required = true;
         method.dataset.role = "method";
         addOptions(method, ["Semi-Truck", "Flatbed Truck", "Dump Truck", "Delivery Truck", "Freight Train"]);
-        method.value = "Semi-Truck";
+
+        const transportGraphic = document.createElement("div");
+        transportGraphic.className = "transport-graphic";
+        transportGraphic.dataset.role = "transport-graphic";
+        transportGraphic.setAttribute("aria-live", "polite");
+        transportGraphic.append($("#transportGraphicTemplate").content.cloneNode(true));
+        const transportGraphicLabel = document.createElement("span");
+        transportGraphicLabel.className = "transport-graphic-label";
+        transportGraphicLabel.dataset.role = "transport-graphic-label";
+        transportGraphic.append(transportGraphicLabel);
+        updateTransportGraphic(method.value, transportGraphic);
 
         const weightHint = document.createElement("span");
         weightHint.id = `weight-hint-${index}`;
         weightHint.className = "field-hint";
-        weightHint.textContent = "Enter the total material weight in US short tons when it cannot be derived from a mass-based quantity.";
+        weightHint.textContent = "Enter The Total Material Weight In US Short Tons When It Cannot Be Derived From A Mass-Based Quantity.";
 
         const factor = document.createElement("p");
         factor.className = "factor-note";
         factor.dataset.role = "factor";
         factor.setAttribute("aria-live", "polite");
-        factor.textContent = "Select a product to see its emission factor and reference unit.";
+        factor.textContent = "Select A Product To See Its Emission Factor And Reference Unit.";
         const preview = document.createElement("p");
         preview.className = "row-preview";
         preview.dataset.role = "preview";
         preview.setAttribute("aria-live", "polite");
 
-        const typeField = createField("Material type", category);
-        const productField = createField("Material / product", product);
-        const quantityField = createField("Material quantity", quantity);
-        const unitField = createField("Quantity unit", unit);
-        const weightField = createField("Transportation weight (US short tons)", weight);
+        const typeField = createField("Material Type", category);
+        const productField = createField("Material / Product", product);
+        const quantityField = createField("Material Quantity", quantity);
+        const unitField = createField("Quantity Unit", unit);
+        const weightField = createField("Transportation Weight (US Short Tons)", weight);
         weightField.append(weightHint);
-        const distanceField = createField("Round-trip distance (miles)", distance, "Enter the full round-trip distance; it will not be doubled.");
-        const methodField = createField("Transportation method", method);
+        const distanceField = createField("Round-Trip Distance (Miles)", distance, "Enter The Full Round-Trip Distance; It Will Not Be Doubled.");
+        const methodField = createField("Transportation Method", method);
 
-        grid.append(typeField, productField, quantityField, unitField, weightField, distanceField, methodField);
+        grid.append(typeField, productField, quantityField, unitField, weightField, distanceField, methodField, transportGraphic);
         fieldset.append(legend, remove, grid, factor, preview);
         materialsList.append(fieldset);
 
         category.addEventListener("change", () => {
-          product.replaceChildren(new Option("Select a product", ""));
-          unit.replaceChildren(new Option("Select a unit", ""));
+          product.replaceChildren(new Option("Select A Product", ""));
+          unit.replaceChildren(new Option("Select A Unit", ""));
           product.disabled = !category.value;
           unit.disabled = true;
           const matches = products.filter(item => item.type === category.value);
           addOptions(product, matches.map(item => item.name));
-          factor.textContent = "Select a product to see its emission factor and reference unit.";
+          factor.textContent = "Select A Product To See Its Emission Factor And Reference Unit.";
           updateRows();
         });
         product.addEventListener("change", () => {
           const selected = findProduct(product.value);
-          unit.replaceChildren(new Option("Select a unit", ""));
+          unit.replaceChildren(new Option("Select A Unit", ""));
           if (selected) {
             addOptions(unit, optionsForUnit(selected.unit, selected.type));
             unit.value = selected.unit;
             unit.disabled = false;
-            factor.textContent = `Emission factor: ${selected.factor} kg CO₂e per ${selected.unit} (CSV reference unit).`;
+            factor.textContent = `Emission Factor: ${selected.factor} kg CO₂e Per ${selected.unit} (CSV Reference Unit).`;
           } else {
             unit.disabled = true;
-            factor.textContent = "Select a product to see its emission factor and reference unit.";
+            factor.textContent = "Select A Product To See Its Emission Factor And Reference Unit.";
           }
           updateRows();
         });
+        method.addEventListener("change", () => updateTransportGraphic(method.value, transportGraphic));
         for (const control of [quantity, unit, weight, distance, method]) {
           control.addEventListener("input", updateRows);
           control.addEventListener("change", updateRows);
@@ -1045,7 +1226,7 @@
         clearErrors(document.getElementById("projectScreen"));
         const errors = [];
         const rows = $$(".material-card", materialsList);
-        if (!rows.length) errors.push("Add at least one material.");
+        if (!rows.length) errors.push("Add At Least One Material.");
         const calculations = [];
         rows.forEach((row, index) => {
           const label = `Material ${index + 1}`;
@@ -1057,30 +1238,30 @@
           const distance = $('[data-role="distance"]', row);
           const method = $('[data-role="method"]', row);
           let valid = true;
-          if (!type.value) { setError(type, "Select a material type."); errors.push(`${label}: select a material type.`); valid = false; }
-          if (!product.value) { setError(product, "Select a product."); errors.push(`${label}: select a product.`); valid = false; }
+          if (!type.value) { setError(type, "Select A Material Type."); errors.push(`${label}: Select A Material Type.`); valid = false; }
+          if (!product.value) { setError(product, "Select A Product."); errors.push(`${label}: Select A Product.`); valid = false; }
           const quantityValue = getInputNumber(quantity);
-          if (quantityValue === null) { setError(quantity, "Enter a valid quantity."); errors.push(`${label}: enter a valid quantity.`); valid = false; }
-          else if (quantityValue < 0) { setError(quantity, "Quantity cannot be negative."); errors.push(`${label}: quantity cannot be negative.`); valid = false; }
-          if (!unit.value) { setError(unit, "Select a compatible unit."); errors.push(`${label}: select a compatible unit.`); valid = false; }
+          if (quantityValue === null) { setError(quantity, "Enter A Valid Quantity."); errors.push(`${label}: Enter A Valid Quantity.`); valid = false; }
+          else if (quantityValue < 0) { setError(quantity, "Quantity Cannot Be Negative."); errors.push(`${label}: Quantity Cannot Be Negative.`); valid = false; }
+          if (!unit.value) { setError(unit, "Select A Compatible Unit."); errors.push(`${label}: Select A Compatible Unit.`); valid = false; }
           const distanceValue = getInputNumber(distance);
-          if (distanceValue === null) { setError(distance, "Enter a valid round-trip distance."); errors.push(`${label}: enter a valid distance.`); valid = false; }
-          else if (distanceValue < 0) { setError(distance, "Distance cannot be negative."); errors.push(`${label}: distance cannot be negative.`); valid = false; }
+          if (distanceValue === null) { setError(distance, "Enter A Valid Round-Trip Distance."); errors.push(`${label}: Enter A Valid Distance.`); valid = false; }
+          else if (distanceValue < 0) { setError(distance, "Distance Cannot Be Negative."); errors.push(`${label}: Distance Cannot Be Negative.`); valid = false; }
           const weightValue = getInputNumber(weight);
           if (!weight.readOnly && distanceValue > 0 && weightValue === null) {
-            setError(weight, "Enter the transportation weight when distance is greater than zero.");
-            errors.push(`${label}: enter transportation weight.`);
+            setError(weight, "Enter The Transportation Weight When Distance Is Greater Than Zero.");
+            errors.push(`${label}: Enter Transportation Weight.`);
             valid = false;
           } else if (weightValue !== null && weightValue < 0) {
-            setError(weight, "Weight cannot be negative.");
-            errors.push(`${label}: weight cannot be negative.`);
+            setError(weight, "Weight Cannot Be Negative.");
+            errors.push(`${label}: Weight Cannot Be Negative.`);
             valid = false;
           }
-          if (!method.value) { setError(method, "Select a transportation method."); errors.push(`${label}: select a transportation method.`); valid = false; }
+          if (!method.value) { setError(method, "Select A Transportation Method."); errors.push(`${label}: Select A Transportation Method.`); valid = false; }
           if (valid) {
             try {
               const calculation = getRowCalculation(row);
-              if (!calculation) throw new Error("Check the selected product, quantity, and unit.");
+              if (!calculation) throw new Error("Check The Selected Product, Quantity, And Unit.");
               calculations.push(calculation);
             } catch (error) {
               setError(quantity, error.message);
@@ -1098,7 +1279,7 @@
           return;
         }
         const heading = document.createElement("strong");
-        heading.textContent = "Please correct the following:";
+        heading.textContent = "Please Correct The Following";
         const list = document.createElement("ul");
         errors.forEach(message => {
           const item = document.createElement("li");
@@ -1118,6 +1299,49 @@
           heading.focus({ preventScroll: true });
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateLocationMap() {
+        const location = $("#projectLocation").value;
+        const map = $("#locationMap");
+        const pin = $("#locationPin");
+        const description = $("#locationMapDescription");
+        const caption = $("#locationMapCaption");
+        if (!location) {
+          map.hidden = true;
+          updateProjectPreview();
+          return;
+        }
+
+        map.hidden = false;
+        const coordinates = locationCoordinates[location];
+        if (!coordinates) {
+          pin.setAttribute("hidden", "");
+          description.textContent = "Utah Map. A City-Level Pin Is Unavailable For Other.";
+          caption.textContent = "Other Location Selected. Choose A Listed City To Place The Pin.";
+          updateProjectPreview();
+          return;
+        }
+
+        const [longitude, latitude] = coordinates;
+        const x = 30 + ((longitude + 114) / 5) * 240;
+        const y = 20 + ((42 - latitude) / 5) * 280;
+        pin.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        pin.removeAttribute("hidden");
+        description.textContent = `Utah Map With A Pin At The Approximate Center Of ${location}.`;
+        caption.textContent = `Project Location: ${location}. Pin Marks The Approximate City Center.`;
+        updateProjectPreview();
+      }
+
+      function updateProjectPreview() {
+        const name = $("#projectName").value.trim();
+        const description = $("#projectDescription").value.trim();
+        const hasSummary = Boolean(name || description);
+        $("#projectNamePreview").textContent = name.toLocaleUpperCase("en-US");
+        $("#projectDescriptionPreview").textContent = description;
+        $("#projectSummary").hidden = !hasSummary;
+        $("#projectOverview").classList.toggle("has-summary", hasSummary);
+        $("#projectOverview").hidden = !$("#projectLocation").value;
       }
 
       function validateEnvironment() {
@@ -1401,6 +1625,7 @@
         $("#projectName").value = "";
         $("#projectLocation").value = "";
         $("#projectDescription").value = "";
+        updateLocationMap();
         $("#siteArea").value = "";
         $("#disturbedArea").value = "";
         $("#landType").value = "";
@@ -1417,6 +1642,9 @@
         event.preventDefault();
         showScreen("homeScreen");
       });
+      $("#projectLocation").addEventListener("change", updateLocationMap);
+      $("#projectName").addEventListener("input", updateProjectPreview);
+      $("#projectDescription").addEventListener("input", updateProjectPreview);
       $("#homeFromProject").addEventListener("click", () => showScreen("homeScreen"));
       $("#addMaterialButton").addEventListener("click", () => addMaterialRow());
       $("#toEnvironmentButton").addEventListener("click", () => {
