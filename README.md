@@ -46,7 +46,7 @@ The application runs directly in a web browser and does not require any addition
 
 
 
-Team Contributions
+## Team Contributions
 
 - Camryn: Developed the introduction screen and project-start flow. Contributed to the validation, platform, and out-of-scope sections of the project specification.
 
@@ -55,7 +55,7 @@ Team Contributions
 - Annie: Developed the project report screen and report display. Contributed to the look and feel and outputs sections of the project specification.
 
 
-Data Sources and Resources
+## Data Sources and Resources
 
 - Construction Material Emissions Data: The Construction_Material_Carbon_Calculator_Populated.csv file was created by our team and contains the construction material types, products, units, and emission factors used by the application.
 
@@ -63,10 +63,14 @@ Data Sources and Resources
 
 - Environmental Screening Criteria: The environmental screening score is based on simplified criteria developed for this educational project.
 
-Technologies Used
+## Technologies Used
 
 - HTML
 - CSS
 - JavaScript
 - CSV for storing construction material data
 - GitHub Pages for hosting the application
+
+## Disclaimer
+
+The emissions calculations are estimates intended for educational purposes. The environmental screening score is a simplified evaluation and is not a substitute for a certified life-cycle assessment or official environmental review.
