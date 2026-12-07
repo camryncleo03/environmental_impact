@@ -113,3 +113,11 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “make the graphic in the same spot but make it more rectangular or make it not so tall so it doesn't extend the info box very far past the questions”
 - **What changed:** Kept the preview beside vegetation and below the waterway question, changed it to a compact landscape aspect ratio, and shortened the visible scene so the form panel extends less below the questions.
 - **Worked:** Local and deployed browser checks passed. The preview stayed beside vegetation below the waterway question and its height was cut in half.
+
+## Entry 17
+- **Date:** 2026-12-07
+- **Who:** Megan Johnson (`git config user.name`)
+- **Prompt:** “In the graphic of the landscape removed the hill that is in the back so there is only the lighter colored one”
+- **Clarification:** Keep the darker foreground ridge and remove the lighter rear hill.
+- **What changed:** Removed the lighter rear-hill shape and its land-type-specific styling, leaving the foreground ridge as the single landscape hill.
+- **Worked:** Pending validation.
