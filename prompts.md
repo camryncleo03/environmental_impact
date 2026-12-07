@@ -92,3 +92,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “when the answer to the questions of waterway and vegetation are yes don't lett the added trees or water cover the foundational parts of the original landscape. Keep them to the side or adjust the original landscape to move the key features away form where the trees or water would be added. Also don't have words giving a description of the graphic”
 - **What changed:** Reserved separate side areas for the water and tree overlays, repositioned land-type details into the open center, removed the visible caption, and kept the dynamic scene label for screen readers. Updated the specification and validation plan.
 - **Worked:** Yes; local and deployed preview checks passed. The unrelated calculation, input-edge, history, CSV-failure, and accessibility cases in the full specification were not rerun.
+
+## Entry 14
+- **Date:** 2026-12-07
+- **Who:** Megan Johnson (`git config user.name`)
+- **Prompt:** “Adjust the format of the questions to how it was before the graphic was added and keep the graphic kind of small and below the waterway questions”
+- **What changed:** Restored the original two-column layout for the land-type and waterway questions, kept vegetation on the next form row, and reduced the centered illustration below the environmental questions.
+- **Worked:** Yes; local browser checks passed for the restored two-column question layout, compact centered preview, all seven land types, Yes/No/Unknown overlays, and mobile overflow. Deployed verification is pending.

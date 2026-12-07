@@ -297,7 +297,9 @@
     .field { min-width: 0; }
     .field.full { grid-column: 1 / -1; }
     .site-preview {
+      width: min(100%, 36rem);
       margin: 0;
+      justify-self: center;
       padding: 1rem;
       border: 1px solid var(--line);
       border-radius: .9rem;
@@ -306,7 +308,7 @@
     .site-preview svg {
       display: block;
       width: 100%;
-      max-width: 48rem;
+      max-width: 32rem;
       height: auto;
       margin: 0 auto;
       border-radius: .65rem;
@@ -784,14 +786,14 @@
             </select>
             <span class="field-error" aria-live="polite"></span>
           </div>
-          <div class="field full">
+          <div class="field">
             <label for="waterway">Is the project within 300 feet of a waterway or wetland?</label>
             <select id="waterway" required>
               <option value="">Select an answer</option><option>No</option><option>Unknown</option><option>Yes</option>
             </select>
             <span class="field-error" aria-live="polite"></span>
           </div>
-          <div class="field full">
+          <div class="field">
             <label for="vegetation">Will trees or vegetation be removed?</label>
             <select id="vegetation" required>
               <option value="">Select an answer</option><option>No</option><option>Unknown</option><option>Yes</option>
