@@ -120,4 +120,4 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “In the graphic of the landscape removed the hill that is in the back so there is only the lighter colored one”
 - **Clarification:** Keep the darker foreground ridge and remove the lighter rear hill.
 - **What changed:** Removed the lighter rear-hill shape and its land-type-specific styling, leaving the foreground ridge as the single landscape hill.
-- **Worked:** Pending validation.
+- **Worked:** Local and deployed browser checks passed; the lighter rear hill is removed and the darker foreground ridge remains.
