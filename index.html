@@ -911,12 +911,49 @@
         return rows;
       }
 
+      function resolveAppAssetUrl(path) {
+        const { origin, pathname } = window.location;
+        const appDirectory = pathname.endsWith("/")
+          ? pathname
+          : /\/[^/]*\.html?$/i.test(pathname)
+            ? pathname.slice(0, pathname.lastIndexOf("/") + 1)
+            : `${pathname}/`;
+        return new URL(path, new URL(appDirectory, origin));
+      }
+
+      async function fetchCsvText(url) {
+        let lastError;
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+          let response;
+          try {
+            response = await fetch(url, { cache: "no-cache" });
+          } catch (error) {
+            lastError = error;
+          }
+
+          if (response?.ok) {
+            try {
+              return await response.text();
+            } catch (error) {
+              lastError = error;
+            }
+          } else if (response) {
+            const error = new Error(`CSV request failed: ${response.status}`);
+            if (response.status !== 429 && response.status < 500) throw error;
+            lastError = error;
+          }
+
+          if (attempt < 2) {
+            await new Promise(resolve => setTimeout(resolve, 200 * (attempt + 1)));
+          }
+        }
+        throw lastError || new Error("CSV request failed after retries");
+      }
+
       async function initialize() {
         try {
-          const url = new URL(csvPath, document.baseURI);
-          const response = await fetch(url, { cache: "no-store" });
-          if (!response.ok) throw new Error(`CSV request failed: ${response.status}`);
-          products = loadProductRows(await response.text());
+          const url = resolveAppAssetUrl(csvPath);
+          products = loadProductRows(await fetchCsvText(url));
           dataStatus.textContent = "Material data loaded";
           app.hidden = false;
         } catch (error) {

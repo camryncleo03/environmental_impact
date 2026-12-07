@@ -33,3 +33,11 @@ No prompt entries attributed to Annie were present in the previous `prompts.md` 
 - **Summary:** Specified a sprout logo matching the plant visual and replaced the header's clover mark with the sprout icon.
 - **Files changed:** `spec.md`, `index.html`, `prompt-logs/annie.md`
 - **Worked:** Yes; the browser confirmed the logo matches the home-screen sprout, and both calculation fixtures passed.
+
+### Entry 5
+- **Date and time:** 2026-12-07T00:23:04-07:00
+- **Who:** Annie Thompson
+- **Verbatim prompt:** “can you explain why there is frequently an error with accessing the csv file. How do we make the link work better?”
+- **Summary:** Explained common path and network causes, normalized CSV URLs to the app directory, and added bounded retries for transient failures.
+- **Files changed:** `index.html`, `spec.md`, `prompt-logs/annie.md`
+- **Worked:** Yes; transient failures retry, missing CSV errors remain explicit, and the calculation fixtures still pass.
