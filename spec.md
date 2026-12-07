@@ -114,7 +114,8 @@ The app will generate a project environmental report containing:
 - A local environmental screening score.
 - Potential environmental concerns identified.
 - Recommendations for reducing environmental impacts.
-- A report-page tab listing past projects. Selecting a project displays its saved inputs for later reference; do not include an input-comparison feature.
+- A report-page tab listing past projects by name. Selecting a project displays a short summary of its results and its saved inputs for later reference.
+- At the bottom of the past project inputs tab, include a section for comparing project inputs. Visually separate this section from the past-project list with a slightly different background, consistent with the background treatment used for the report's potential concerns and recommendations sections.
 The report will include charts and color-coded results to make the information easy to understand.
 
 - Show each emission factor and its reference unit.
@@ -173,7 +174,7 @@ Run these checks against the app in a browser served over HTTP, both locally and
 | Environmental score boundaries | Test known-condition combinations that produce 0, 2, 3, 5, and 6 points; set each scored question that offers Unknown (waterway proximity and vegetation removal) to Unknown in turn. | Scores map to Low (0–2 points), Moderate (3–5 points), or High (6 points). Unknown conditions show a warning and provisional score based only on known conditions. |
 | Transportation recommendation boundary | Test a project with zero total emissions, one where transportation is below 20% of total emissions, one exactly at 20%, and one above 20%. | Zero total does not trigger the recommendation; below 20% does not trigger it; 20% and above do. |
 | Recalculation and navigation | Generate a report, return to inputs, change quantity or distance, then regenerate. | The report reflects the changed values and does not retain stale totals. |
-| Saved project history | Generate a report, open Past project inputs, reload the app, then select the saved project. | The project remains listed after reload and selecting it displays its saved inputs. No input-comparison controls or feature are present. |
+| Saved project history and comparison | Generate reports for two projects with different names and inputs, open Past project inputs, reload the app, select each project, then use the comparison section. | Both projects remain listed after reload. Selecting a project name displays a short results summary and saved inputs. A comparison section at the bottom lets the user compare project inputs and is visually separated from the project list with a slightly different background consistent with the report's other separated sections. |
 
 ### CSV, failure, and accessibility checks
 

@@ -64,3 +64,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “log all of these changes in prompt-inputs and commit. push them to github has well”
 - **What changed:** Recorded the recent validation-spec update and browser-opening request in this prompt log. No file named `prompt-inputs` exists, so used the project-standard `prompts.md`.
 - **Worked:** Yes; documentation checks passed, and the changes were committed and pushed.
+
+## Entry 10
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “make another adjustment in outputs section of spec.md. For the past project inputs tab. add detail that says: "on past project input, user will be able to click on the name of a past project they created and see a short summary of the project results. at the bottom of this tab, they will be able to compare projects. make the compare project inputs separate from the above log of past projects by changing the background color sligthly. keep it consistent with other pages in the website that also have changed backgrounds.”
+- **What changed:** Updated Outputs to require clickable project names, short result summaries, and a visually distinct comparison section at the bottom of Past project inputs. Updated the corresponding validation case.
+- **Worked:** The spec edit passed documentation checks. Browser validation was not run.
