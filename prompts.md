@@ -156,3 +156,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “update the spec.md file in the look and feel section. Add the following detail for the report page: "format the data on the page so there is as little white space as possible"”
 - **What changed:** Made the report page's compact use of white space explicit and included it in the accessibility and layout validation criteria.
 - **Worked:** The specification edit passed whitespace checks. Browser validation was not completed; the report-specific check remains blocked pending a safe, fresh test profile and confirmed deployment version.
+
+## Entry 23
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “commit changes and push to github”
+- **What changed:** Preserved the pending Outputs wording change and aligned the saved-project comparison validation case to compare project outputs.
+- **Worked:** Documentation checks passed. Browser validation of saved-project comparison was blocked because the deployed browser contained an existing draft and local form interaction had previously timed out.

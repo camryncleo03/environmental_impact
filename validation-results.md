@@ -138,3 +138,14 @@ The other calculation, input-edge, history, CSV-failure, and accessibility cases
 | --- | --- | --- | --- | --- | --- |
 | Report whitespace and layout (local HTTP) | The report-spacing acceptance criterion was clarified in the spec. The local browser flow remains unavailable for safely reaching a report: form interaction previously timed out. | Report data uses space efficiently with as little white space as possible without compromising readability, and the existing accessibility/layout requirements remain satisfied. | Not verified in the browser; the report screen could not be reached through the local browser flow. | Blocked | Prior local browser snapshot and screenshot; see the Accessibility and layout result above. |
 | Report whitespace and layout (GitHub Pages) | Did not interact with the deployed project because an existing saved draft was present and the deployed version was not confirmed. | Same result as the local check, on the matching deployed app version. | Not verified to avoid changing saved user data; deployment version remains unconfirmed. | Blocked | Prior deployed browser snapshot; see the Accessibility and layout result above. |
+
+### Saved-project outputs comparison
+
+- **Run time:** 2026-12-07 10:42 MST
+- **App version:** No app code changed; deployed version not confirmed
+- **Browser:** Integrated browser
+- **Operating system:** macOS
+
+| Test | Setup and actions | Expected result | Actual result | Status | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Saved project history and comparison | Updated the specification and its validation case to compare project outputs. Did not generate or overwrite project history. | Saved projects remain listed and their report outputs can be compared in the visually separated comparison section. | Not verified in a browser: local form interaction previously timed out, and the deployed browser contained an existing saved project draft. | Blocked | Prior local and deployed browser snapshots referenced in the Accessibility and layout results above. |
