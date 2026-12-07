@@ -43,3 +43,24 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “update the prompts-log, so these recent changes are documented”
 - **What changed:** Added Annie prompt-log entries for the past-project history spec update and the follow-up commit verification.
 - **Worked:** Yes; both recent events are now documented.
+
+## Entry 7
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “can you update spec.md with these additional details for how the validation file should be run.”
+- **What changed:** Added instructions for running the validation checks in both environments, recording test setup and outcomes, preserving evidence, and rerunning failed cases. Added a saved-project-history check and clarified which scored inputs offer Unknown.
+- **Worked:** The spec edit and documentation checks passed. The full browser validation plan was not rerun; the inspected Pages history tab still displayed input-comparison controls, contrary to the updated spec.
+
+## Entry 8
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “open the webapp in browser so we can review the website.”
+- **What changed:** Opened the deployed GitHub Pages app in a new browser tab. The local preview was unavailable because its server refused the connection.
+- **Worked:** Yes; the deployed site opened for review.
+
+## Entry 9
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “log all of these changes in prompt-inputs and commit. push them to github has well”
+- **What changed:** Recorded the recent validation-spec update and browser-opening request in this prompt log. No file named `prompt-inputs` exists, so used the project-standard `prompts.md`.
+- **Worked:** Yes; documentation checks passed, and the changes were committed and pushed.

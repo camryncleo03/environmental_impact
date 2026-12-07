@@ -140,6 +140,17 @@ The app will have a clean, modern design with a sustainability theme.
 
 Run these checks against the app in a browser served over HTTP, both locally and from GitHub Pages. Opening the page with a `file://` URL is not a supported test. A check passes only when the observed result matches the expected result and no uncaught error, `NaN`, or infinite value appears.
 
+### How to run and record the checks
+
+- Run every applicable test below against both the local HTTP version and the deployed GitHub Pages version. Use the same test inputs in both environments. Do not treat a successful deployment as evidence that the app passed its validation checks.
+- Before testing, record the date and time with time zone, app commit or version, URL, browser and version, and device or operating system. Confirm that the deployed version corresponds to the commit being validated.
+- Use a fresh browser profile or private window for tests that could be affected by saved browser data. Use clearly identified test projects, and do not clear or overwrite a user's saved project history.
+- Execute each test as written. Check the visible result and, where relevant, the browser console and network requests for uncaught errors, failed CSV loads, `NaN`, or infinite values.
+- Keep a persistent validation-results record in the project. For every test, record its name, environment, setup and actions, expected result, actual result, status (`Pass`, `Fail`, or `Blocked`), and a link or reference to supporting evidence or a related issue. Capture screenshots for important visible results without including personal data.
+- Mark a test `Pass` only when its observed result matches the expected result and no applicable error condition occurs. Mark tests that were not run or could not be completed as `Blocked`, with the reason; do not report the full validation plan as passed while any applicable test is failed or blocked.
+- When a test fails, preserve the failed result and evidence, record the issue, and after the fix rerun that test and related regression checks in both environments. Record the final outcome separately from the initial failure.
+- At the end, summarize the tests that passed, failed, or were blocked, along with any unresolved issues and the environments tested.
+
 ### Calculation fixtures
 
 | Test | What to do | Expected result and pass evidence |
@@ -159,9 +170,10 @@ Run these checks against the app in a browser served over HTTP, both locally and
 | Negative values | Try negative material quantity, transportation weight, distance, site area, and disturbed area. | Each value is rejected with a field-level error; no negative emissions or score are reported. |
 | Malformed numeric values | Attempt blank, text, `NaN`, infinity, and values large enough to overflow an emissions calculation. | Invalid inputs and non-finite calculations are rejected with a clear error; the app remains usable and does not display `NaN` or infinity. |
 | Site-area boundaries | Try a zero site area, disturbed area greater than site area, disturbed area equal to site area, and exactly 50% disturbed area. | Zero site area and disturbed area above site area are invalid. Equal areas are valid. Exactly 50% earns 2 points. |
-| Environmental score boundaries | Test known-condition combinations that produce 0, 2, 3, 5, and 6 points; set each scored question to Unknown in turn. | Scores map to Low (0–2 points), Moderate (3–5 points), or High (6 points). Unknown conditions show a warning and provisional score based only on known conditions. |
+| Environmental score boundaries | Test known-condition combinations that produce 0, 2, 3, 5, and 6 points; set each scored question that offers Unknown (waterway proximity and vegetation removal) to Unknown in turn. | Scores map to Low (0–2 points), Moderate (3–5 points), or High (6 points). Unknown conditions show a warning and provisional score based only on known conditions. |
 | Transportation recommendation boundary | Test a project with zero total emissions, one where transportation is below 20% of total emissions, one exactly at 20%, and one above 20%. | Zero total does not trigger the recommendation; below 20% does not trigger it; 20% and above do. |
 | Recalculation and navigation | Generate a report, return to inputs, change quantity or distance, then regenerate. | The report reflects the changed values and does not retain stale totals. |
+| Saved project history | Generate a report, open Past project inputs, reload the app, then select the saved project. | The project remains listed after reload and selecting it displays its saved inputs. No input-comparison controls or feature are present. |
 
 ### CSV, failure, and accessibility checks
 
