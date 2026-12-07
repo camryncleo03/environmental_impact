@@ -36,3 +36,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “Commit these changes and push them to GitHub.”
 - **What changed:** Confirmed the Outputs update was already committed and pushed as `6134eed`; no source changes were pending.
 - **Worked:** Yes; `main` was already synchronized with `origin/main`.
+
+## Entry 6
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “update the prompts-log, so these recent changes are documented”
+- **What changed:** Added Annie prompt-log entries for the past-project history spec update and the follow-up commit verification.
+- **Worked:** Yes; both recent events are now documented.

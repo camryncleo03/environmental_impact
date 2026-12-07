@@ -49,3 +49,27 @@ No prompt entries attributed to Annie were present in the previous `prompts.md` 
 - **Summary:** Confirmed the CSV-loading changes were already committed and pushed as `45f3d5c`; no app changes were pending.
 - **Files changed:** `prompt-logs/annie.md`
 - **Worked:** Yes; the branch was up to date with GitHub.
+
+### Entry 7
+- **Date and time:** 2026-12-07T08:15:36-07:00
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Verbatim prompt:** “in spec.md fil edit the project history detail under outputs. Simplify the past project inputs tab so it is a list of projects for the past that you can click on to remember the data. remove the compare inputs feature.”
+- **Summary:** Updated the Outputs section to describe a clickable list of past projects that displays saved inputs and excludes input comparison.
+- **Files changed:** `spec.md`, `prompts.md`
+- **Worked:** Yes; the spec update was pushed as `6134eed`.
+
+### Entry 8
+- **Date and time:** 2026-12-07T08:19:08-07:00
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Verbatim prompt:** “Commit these changes and push them to GitHub.”
+- **Summary:** Confirmed the spec update was already pushed and no source changes were pending; logged the verification request.
+- **Files changed:** `prompts.md`
+- **Worked:** Yes; the prompt-log update was pushed as `feb4bd3`.
+
+### Entry 9
+- **Date and time:** 2026-12-07T08:25:07-07:00
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Verbatim prompt:** “update the prompts-log, so these recent changes are documented”
+- **Summary:** Recorded the recent project-history spec change and commit verification in Annie's prompt log.
+- **Files changed:** `prompt-logs/annie.md`, `prompts.md`
+- **Worked:** Yes.
