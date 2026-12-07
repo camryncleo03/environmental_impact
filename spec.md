@@ -114,7 +114,7 @@ The app will generate a project environmental report containing:
 - A local environmental screening score.
 - Potential environmental concerns identified.
 - Recommendations for reducing environmental impacts.
-- A report-page tab that stores past project inputs so users can reference them later and compare them with other project inputs.
+- A report-page tab listing past projects. Selecting a project displays its saved inputs for later reference; do not include an input-comparison feature.
 The report will include charts and color-coded results to make the information easy to understand.
 
 - Show each emission factor and its reference unit.
