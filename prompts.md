@@ -112,4 +112,4 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Who:** Megan Johnson (`git config user.name`)
 - **Prompt:** “make the graphic in the same spot but make it more rectangular or make it not so tall so it doesn't extend the info box very far past the questions”
 - **What changed:** Kept the preview beside vegetation and below the waterway question, changed it to a compact landscape aspect ratio, and shortened the visible scene so the form panel extends less below the questions.
-- **Worked:** Pending validation.
+- **Worked:** Local and deployed browser checks passed. The preview stayed beside vegetation below the waterway question and its height was cut in half.
