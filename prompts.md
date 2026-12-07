@@ -91,4 +91,4 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Who:** Megan Johnson (`git config user.name`)
 - **Prompt:** “when the answer to the questions of waterway and vegetation are yes don't lett the added trees or water cover the foundational parts of the original landscape. Keep them to the side or adjust the original landscape to move the key features away form where the trees or water would be added. Also don't have words giving a description of the graphic”
 - **What changed:** Reserved separate side areas for the water and tree overlays, repositioned land-type details into the open center, removed the visible caption, and kept the dynamic scene label for screen readers. Updated the specification and validation plan.
-- **Worked:** Pending validation.
+- **Worked:** Local checks pass; deployed validation is pending a successful GitHub Pages deployment.

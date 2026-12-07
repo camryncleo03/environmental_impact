@@ -799,7 +799,7 @@
             <span class="field-error" aria-live="polite"></span>
           </div>
           <figure class="site-preview field full">
-            <svg id="sitePreviewScene" class="site-preview-scene" viewBox="0 0 640 220" role="img" aria-label="Landscape preview. Select site conditions to update the illustration.">
+            <svg id="sitePreviewScene" class="site-preview-scene" viewBox="0 0 640 220" role="img" aria-label="Landscape preview; condition-based features appear at the sides.">
               <rect x="0" y="0" width="640" height="220" fill="#dcecf0"></rect>
               <circle cx="545" cy="42" r="22" fill="#f2c96d"></circle>
               <path class="site-far-hill" d="M0 132 Q115 75 225 128 T445 118 T640 125 V220 H0Z"></path>
@@ -1547,11 +1547,11 @@
 
         const details = [];
         details.push(landType ? `${landType} landscape` : "Site landscape");
-        if (waterway === "Yes") details.push("nearby water shown");
-        else if (waterway === "Unknown") details.push("waterway proximity unknown; no water shown");
-        else if (waterway === "No") details.push("no nearby water");
-        if (vegetation === "Yes") details.push("trees and vegetation shown");
-        else if (vegetation === "Unknown") details.push("vegetation removal unknown; no additional plants shown");
+        if (waterway === "Yes") details.push("water shown on the right");
+        else if (waterway === "Unknown") details.push("waterway proximity unknown; no water overlay");
+        else if (waterway === "No") details.push("no water overlay");
+        if (vegetation === "Yes") details.push("trees and vegetation shown on the left");
+        else if (vegetation === "Unknown") details.push("vegetation removal unknown; no additional vegetation overlay");
         else if (vegetation === "No") details.push("no additional vegetation");
         scene.setAttribute("aria-label", `${details.join("; ")}.`);
       }

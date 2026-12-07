@@ -30,6 +30,18 @@ The other calculation, input-edge, history, CSV-failure, and accessibility cases
 | --- | --- | --- | --- | --- | --- |
 | Overlay separation and caption removal | Opened the app over local HTTP, entered the environmental-information screen, selected all seven land types with both overlay answers set to Yes, and checked SVG feature bounds and visible text. Then set both answers to No and Unknown, and checked a 360-pixel-wide viewport. | Trees and water remain in separate reserved areas and do not overlap each land type's defining details. No visible caption text appears; the SVG keeps an accessible name reflecting current conditions. No overlays appear for No or Unknown, and the layout has no horizontal overflow. | For each of the seven land types, the tree and water feature bounds did not overlap its defining feature; the overlays did not overlap each other. The preview contained no visible text, while its accessible name updated. No overlays showed for No or Unknown. At 360 pixels wide, the document width was 345 pixels. No page errors occurred. | Pass | Browser screenshot captured in this session showing the illustration without a caption and with clear side overlays. |
 
+## Accessible side-placement retest
+
+- **Run time:** 2026-12-07 09:32 MST
+- **App version:** Working tree based on commit `2b2214d`
+- **Environment:** Local HTTP, `http://127.0.0.1:8766/?sitePreviewValidation=deployment-retry`
+- **Browser:** VS Code browser, Chromium 150.0.7871.250 (Code 1.149.0)
+- **Operating system:** Windows
+
+| Test | Setup and actions | Expected result | Actual result | Status | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Side-placement accessible label | Selected all seven land types with waterway and vegetation set to Yes, checked SVG geometry and visible text, then tested No and Unknown for both questions. | Added features stay in clear side areas; no visible caption appears; the screen-reader label identifies water on the right and vegetation on the left. No overlays appear for No or Unknown; no browser errors occur. | All seven scenes had no overlapping feature bounds. No visible text appeared. The accessible name identified the right-side water and left-side trees. No/Unknown removed both overlays; there were no page errors or horizontal overflow at a 630-pixel viewport. | Pass | Browser screenshot captured in this session showing the revised layout without visible description text. |
+
 ### Deployment status
 
 The previous deployment attempt for commit `6246cb4` failed in GitHub's Pages deploy action because artifact metadata lookup returned zero artifacts, despite successful artifact upload. See [workflow run 47866809483](https://github.com/camryncleo03/environmental_impact/actions/runs/47866809483). GitHub Pages is still serving commit `132204b`; deployed validation for this follow-up is blocked until a successful deployment.
