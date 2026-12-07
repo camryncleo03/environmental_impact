@@ -128,9 +128,9 @@ The report will include charts and color-coded results to make the information e
 The app will have a clean, modern design with a sustainability theme.
 - Green, white, and neutral colors.
 - Simple navigation and easy-to-use input forms.
-- Charts and visual comparisons.
-- Color-coded environmental impact indicators.
-- A clear project report that is easy to read.
+- Charts and visual comparisons must include clear titles, labels, legends, and units so users can understand what each chart shows.
+- Pair color-coded environmental impact indicators with text labels or icons so color is never the only way to understand an impact level.
+- Keep the project report clear and easy to read. Emphasize total estimated emissions, keep each value and its unit together, and use consistent number formatting. Arrange related report sections in a consistent card layout with clear headings and spacing that avoids large unused areas.
 - On the report page, use a slightly different background for the "Potential environmental concerns" and "Recommendations" sections so they appear separate from the quantitative report details.
 - Use a sprout icon in a circular pale-green badge beside the GREEN MACHINE wordmark. Match its silhouette, leaf colors, and soil detail to the home-screen plant animation, replacing unrelated symbols such as the clover. Keep the logo static and independent of the project's concern score.
 - Include a plant visual as a supplementary incentive: healthy for low concern, slightly wilted for moderate concern, and wilted for high concern.
@@ -139,7 +139,7 @@ The app will have a clean, modern design with a sustainability theme.
 - Keep the landscape-oriented site illustration compact, beside the vegetation question, and below the waterway question.
 - Show one land-type-colored foreground ridge in the site illustration; omit the lighter rear hill.
 - Give each land type clear identifying details in the center of the illustration, separated from the side areas reserved for optional water and vegetation overlays.
-- Keep the app professional and understandable to users without an environmental engineering background. Use responsive layouts, keyboard-accessible controls, visible field labels, and clear text errors. Do not rely on color alone to convey meaning.
+- Keep the app professional and understandable to users without an environmental engineering background. Use readable text, sufficient contrast, responsive layouts, keyboard-accessible controls with visible focus states, visible field labels, and clear text errors. Do not rely on color alone to convey meaning. Stack report cards into a single column on narrow screens, and keep buttons and controls consistently styled and clearly labeled.
 
 ## Validation plan
 
@@ -189,7 +189,7 @@ Run these checks against the app in a browser served over HTTP, both locally and
 | Missing CSV | Rename or temporarily make the CSV unavailable, then reload the app. | The exact message `CSV file cannot load. Try reloading the file again.` appears, and calculations cannot proceed using stale or fallback data. |
 | Broken CSV | Test a CSV with a missing required header, malformed row, blank factor, or non-numeric factor. | The same exact error message appears; invalid rows are not presented as usable factors and the app does not crash. |
 | No custom material path | Inspect material controls and try to select or enter an unlisted material or custom factor. | Only products listed in the CSV are available; no custom-material or custom-factor controls are present. |
-| Accessibility and layout | Navigate using only a keyboard, inspect labels and errors with a screen reader, resize to a narrow viewport, and enable reduced motion. | All fields and actions are operable and labeled; errors and scores are understandable without color or animation; layout remains usable and plant motion is reduced or disabled. |
+| Accessibility and layout | Navigate using only a keyboard, inspect labels and errors with a screen reader, review chart titles, labels, legends, and units, resize to a narrow viewport, and enable reduced motion. Check report typography, contrast, focus visibility, card spacing and layout, concern and recommendation backgrounds, and control styling. | All fields and actions are operable, consistently styled, clearly labeled, and show visible keyboard focus; text is readable with sufficient contrast; errors and scores are understandable without color or animation; charts clearly explain their data and units; report values stay with their units and cards stack in one column on narrow screens; concern and recommendation sections are visually distinct from quantitative details; layout remains usable and plant motion is reduced or disabled. |
 
 ## Out of Scope
 - Certified full life-cycle assessments.

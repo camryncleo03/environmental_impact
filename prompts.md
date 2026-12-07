@@ -135,3 +135,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “push all changes to github”
 - **What changed:** Confirmed the app and validation updates were already pushed to GitHub and recorded this request in the prompt log.
 - **Worked:** Yes; pushed this prompt-log entry after confirming the repository was synchronized.
+
+## Entry 20
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “update look and feel section of spec.md with the specified colors, chart clarity, report layout and formatting, branding, plant, accessibility, and responsive-layout requirements.”
+- **What changed:** Expanded Look and feel with chart, non-color, report layout, readability, contrast, keyboard focus, and narrow-screen requirements. Updated the accessibility and layout validation case while preserving the existing site-illustration requirements.
+- **Worked:** The specification edit and whitespace check passed. Full browser validation was blocked: local form interaction timed out, and the deployed page had an existing saved draft and an unconfirmed version.
