@@ -297,7 +297,8 @@
     .field { min-width: 0; }
     .field.full { grid-column: 1 / -1; }
     .site-preview {
-      width: min(100%, 36rem);
+      width: min(100%, 18rem);
+      aspect-ratio: 1;
       margin: 0;
       justify-self: center;
       padding: 1rem;
@@ -308,7 +309,7 @@
     .site-preview svg {
       display: block;
       width: 100%;
-      max-width: 32rem;
+      max-width: none;
       height: auto;
       margin: 0 auto;
       border-radius: .65rem;
@@ -800,12 +801,13 @@
             </select>
             <span class="field-error" aria-live="polite"></span>
           </div>
-          <figure class="site-preview field full">
-            <svg id="sitePreviewScene" class="site-preview-scene" viewBox="0 0 640 220" role="img" aria-label="Landscape preview; condition-based features appear at the sides.">
-              <rect x="0" y="0" width="640" height="220" fill="#dcecf0"></rect>
+          <figure class="site-preview field">
+            <svg id="sitePreviewScene" class="site-preview-scene" viewBox="0 0 640 640" role="img" aria-label="Landscape preview; condition-based features appear at the sides.">
+              <rect x="0" y="0" width="640" height="640" fill="#dcecf0"></rect>
               <circle cx="545" cy="42" r="22" fill="#f2c96d"></circle>
-              <path class="site-far-hill" d="M0 132 Q115 75 225 128 T445 118 T640 125 V220 H0Z"></path>
-              <path class="site-ground" d="M0 159 Q140 126 275 163 T500 157 T640 151 V220 H0Z"></path>
+              <path class="site-far-hill" d="M0 132 Q115 75 225 128 T445 118 T640 125 V640 H0Z"></path>
+              <path class="site-ground" d="M0 159 Q140 126 275 163 T500 157 T640 151 V640 H0Z"></path>
+              <g transform="translate(0 100)">
               <g id="siteFarmFeature" class="site-land-feature" fill="none" stroke="#718944" stroke-width="8" stroke-linecap="round">
                 <path d="M200 195 Q270 153 345 180"></path>
                 <path d="M220 215 Q300 168 375 198"></path>
@@ -845,12 +847,13 @@
                 <ellipse cx="426" cy="128" rx="5" ry="3" fill="#76553b" stroke="none"></ellipse>
               </g>
               <g id="siteWaterFeature" style="display:none">
-                <path d="M493 172 Q530 157 566 171 T640 169 V220 H488Z" fill="#68b7c4" opacity=".92"></path>
+                <path d="M493 172 Q530 157 566 171 T640 169 V640 H488Z" fill="#68b7c4" opacity=".92"></path>
                 <path d="M506 186q14-7 28 0t28 0m18 13q14-7 28 0t28 0" fill="none" stroke="#d8f3f4" stroke-width="4" stroke-linecap="round"></path>
               </g>
               <g id="siteVegetationFeature" style="display:none">
                 <path d="M24 176 48 137 72 176Z M72 178 102 119 132 178Z M130 177 153 139 176 177Z" fill="#39764d"></path>
                 <path d="M44 174h8v20h-8z M98 174h8v23h-8z M149 175h8v20h-8z" fill="#76553b"></path>
+              </g>
               </g>
             </svg>
           </figure>
