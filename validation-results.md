@@ -126,3 +126,15 @@ The other calculation, input-edge, history, CSV-failure, and accessibility cases
 | --- | --- | --- | --- | --- | --- |
 | Accessibility and layout (local HTTP) | Opened `http://127.0.0.1:8768/`, confirmed the app and material data loaded, and attempted to enter the project flow to inspect the report and responsive/accessibility requirements. | Fields and actions are operable, consistently styled, clearly labeled, and show visible keyboard focus; text has sufficient contrast; errors and scores are understandable without color or animation; charts explain data and units; values stay with units; report cards stack in one column on narrow screens; concerns and recommendations are visually distinct; reduced motion is respected. | The app loaded, but browser automation timed out when attempting to interact with form fields. The report, chart, keyboard, reduced-motion, and narrow-screen requirements could not be checked. | Blocked | Local browser snapshot and screenshot captured in this session. |
 | Accessibility and layout (GitHub Pages) | Opened the deployed app. The page contained an existing saved project draft; did not edit or overwrite it. The deployed commit was not confirmed against the local commit. | Same expectations as the local HTTP check, with the deployed version confirmed to match the version under test. | A saved draft was present and the deployment version was unconfirmed, so report-specific and interaction checks were not run to avoid changing user data. | Blocked | Deployed browser snapshot captured in this session. |
+
+### Report whitespace detail
+
+- **Run time:** 2026-12-07 10:35 MST
+- **App version:** No app code changed; deployment version not confirmed
+- **Browser:** Integrated browser
+- **Operating system:** macOS
+
+| Test | Setup and actions | Expected result | Actual result | Status | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Report whitespace and layout (local HTTP) | The report-spacing acceptance criterion was clarified in the spec. The local browser flow remains unavailable for safely reaching a report: form interaction previously timed out. | Report data uses space efficiently with as little white space as possible without compromising readability, and the existing accessibility/layout requirements remain satisfied. | Not verified in the browser; the report screen could not be reached through the local browser flow. | Blocked | Prior local browser snapshot and screenshot; see the Accessibility and layout result above. |
+| Report whitespace and layout (GitHub Pages) | Did not interact with the deployed project because an existing saved draft was present and the deployed version was not confirmed. | Same result as the local check, on the matching deployed app version. | Not verified to avoid changing saved user data; deployment version remains unconfirmed. | Blocked | Prior deployed browser snapshot; see the Accessibility and layout result above. |

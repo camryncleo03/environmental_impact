@@ -149,3 +149,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “commit these changes and push them to github”
 - **What changed:** Confirmed the look-and-feel specification changes were already committed and pushed; no source changes needed to be recommitted.
 - **Worked:** Yes; `main` was up to date with `origin/main`.
+
+## Entry 22
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “update the spec.md file in the look and feel section. Add the following detail for the report page: "format the data on the page so there is as little white space as possible"”
+- **What changed:** Made the report page's compact use of white space explicit and included it in the accessibility and layout validation criteria.
+- **Worked:** The specification edit passed whitespace checks. Browser validation was not completed; the report-specific check remains blocked pending a safe, fresh test profile and confirmed deployment version.
