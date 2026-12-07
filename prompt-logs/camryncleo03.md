@@ -73,7 +73,7 @@ This is Camryn Cleo Marshall's individual log at `prompt-logs/camryncleo03.md`. 
 ### Entry 12
 - **Date and time:** 2026-12-02T18:46:19.324-07:00
 - **Verbatim prompt:**
-```text
+
 We removed the other row from the CSV file and we want to take out the option for user to add their own data. Revise the spec to remove this option.
 
 Unit conversions:
@@ -97,16 +97,16 @@ Add a reasonable definition for a "high" transportation emission and see if it w
 if the app cannot load the CSV file, then give a message "CSV file cannot load. Try reloading the file again."
 
 Make the necessary changes so that the CSV file works with the index.html. This may include making them companion files.
-```
+
 - **Summary:** Revised the specification for compatible unit conversions, round-trip transportation, a six-point environmental score, validation cases, CSV loading, and the 20% transportation recommendation threshold; removed the CSV's `Other` material row.
 - **Files changed:** `spec.md`, `Construction_Material_Carbon_Calculator_Populated.csv`, `prompts.md`
 
 ### Entry 13
 - **Date and time:** 2026-12-02T18:58:07.421-07:00
 - **Verbatim prompt:**
-```text
+
 Read spec.md. Don't write any code. Add a Validation plan section that lists how we will check that the app does what the spec says: what to test, what should happen, and how we will know it worked. Include tests that try to break it. Make sure to create the index.html
-```
+
 - **Summary:** Added a detailed validation plan. The request both prohibited code and asked for `index.html`; implementation was deferred pending clarification.
 - **Files changed:** `spec.md`, `prompts.md`
 
@@ -121,14 +121,14 @@ Read spec.md. Don't write any code. Add a Validation plan section that lists how
 - **Verbatim prompt:**
 ```text
 What does that mean? Can you make it so it works for our browswer? Do what you need to
-```
+
 - **Summary:** Added a GitHub Pages deployment workflow and documented the required Pages setup after discovering Pages was not enabled.
 - **Files changed:** `.github/workflows/deploy-pages.yml`, `spec.md`, `prompts.md`
 
 ### Entry 16
 - **Date and time:** 2026-12-02T19:11:56.362-07:00
 - **Verbatim prompt:**
-```text
+
 Add a Team workflow section to the spec saying what each one of us teammates contributed / will contribute.
 
 Camryn - Introduction screen of app. Starting the projects. Validation, platform, and out of scope parts of the spec
@@ -138,16 +138,16 @@ Megan - The project inputs screen where user adds and edits their materials. Inp
 Annie - the report screen where the displayy of the report will show. Look and feel, and output secitons of the spec
 
 make it simple
-```
+
 - **Summary:** Added each teammate's assigned application screen and specification responsibilities.
 - **Files changed:** `spec.md`, `prompts.md`
 
 ### Entry 17
 - **Date and time:** 2026-12-02T19:13:47.804-07:00
 - **Verbatim prompt:**
-```text
+
 Okay Commit these changes with the message "Met together as a group and each person helped with the spec, we just used one computer" and push them to GitHub.
-```
+
 - **Summary:** Confirmed the team workflow specification was already pushed and recorded the request in the prompt log.
 - **Files changed:** `prompts.md`
 
@@ -166,9 +166,9 @@ Okay Commit these changes with the message "Met together as a group and each per
 ### Entry 20
 - **Date and time:** 2026-12-04T15:25:16.624-07:00
 - **Verbatim prompt:**
-```text
+
 Right now we have one prompt log. Create one prompt log per team member in the form `prompt-logs/name`, each person Camryn, Annie, and Megan will have one and their name will be replaced with name in the prompt's name. Make sure it is complete through the project, with the required format (date and time, verbatim prompt, summary, files changed). Take out what is already existing in the prompts.md and move each prompt to the right person's prompt.md. For example, all of the ones that are Camryn, will go in prompt-logs/camryn, etc.
-```
+
 - **Summary:** Split the legacy prompt history into one file per teammate, preserved available dates and exact prompts, and marked unavailable historical wording/timestamps rather than inventing them.
 - **Files changed:** `prompts.md` (removed), `prompt-logs/camryn.md`, `prompt-logs/annie.md`, `prompt-logs/megan.md`
 
@@ -181,7 +181,7 @@ Right now we have one prompt log. Create one prompt log per team member in the f
 ### Entry 22
 - **Date and time:** 2026-12-04T15:49:14.945-07:00
 - **Verbatim prompt:**
-```text
+
 I want to improve the homepage introduction of THE GREEN MACHINE.
 
 Keep the existing overall design, including the dark green header, green and white color palette, plant graphic, and rounded card styling.
@@ -195,14 +195,14 @@ Please improve the hero section with the following:
 Do not change the functionality of the start button or any other screens.
 
 Only make changes related to the homepage hero section. Explain what you changed when finished.
-```
+
 - **Summary:** Updated only the homepage hero copy and styling; preserved the existing heading, plant, palette, rounded card, and start-button behavior while refining its spacing and mobile layout.
 - **Files changed:** `index.html`, `prompt-logs/camryn.md`
 
 ### Entry 23
 - **Date and time:** 2026-12-04T15:51:51.762-07:00
 - **Verbatim prompt:**
-```text
+
 I want to add a new "How It Works" section below the homepage hero section.
 
 Create three visually consistent cards or columns explaining the three main steps of using THE GREEN MACHINE:
@@ -220,14 +220,13 @@ Design requirements:
 - Keep the design professional and consistent with the existing homepage.
 - Make the cards stack neatly on smaller screens.
 Place this section below the hero and above the disclaimer. Do not modify any other screens or existing application logic.
-```
 - **Summary:** Added a responsive three-card “How It Works” section below the hero and above the disclaimer without changing application logic or other screens.
 - **Files changed:** `index.html`, `prompt-logs/camryn.md`
 
 ### Entry 24
 - **Date and time:** 2026-12-04T15:54:13.370-07:00
 - **Verbatim prompt:**
-```text
+
 Okay now I want to add a "What We Evaluate" section to the homepage of THE GREEN MACHINE.
 
 Include three cards describing the main areas the app evaluates:
@@ -246,14 +245,13 @@ Design requirements:
 - Keep the section visually clean and avoid excessive text.
 - Ensure the layout works on mobile screens.
 Place this section below the "How It Works" section. Do not change the actual calculation or environmental screening logic.
-```
+
 - **Summary:** Added a concise, responsive three-card “What We Evaluate” section with decorative icons below “How It Works”; left all calculation and screening logic unchanged.
 - **Files changed:** `index.html`, `prompt-logs/camryn.md`
 
 ### Entry 25
 - **Date and time:** 2026-12-04T15:56:13.993-07:00
 - **Verbatim prompt:**
-```text
 I would like to add a small feature highlights section to the homepage of THE GREEN MACHINE.
 
 Include four short highlights:
@@ -268,7 +266,7 @@ Keep this section compact so the homepage does not feel overcrowded.
 Match the existing visual style and make sure it works on mobile screens.
 
 Do not add functionality that the app does not currently support. This section should only describe existing featurees
-```
+
 - **Summary:** Added a compact responsive feature-highlights section describing existing app capabilities with subtle visual indicators and no new functionality.
 - **Files changed:** `index.html`, `prompt-logs/camryn.md`
 
@@ -285,14 +283,12 @@ Check that:
 - Returning to the homepage works correctly.
 - The user can start a new project after completing or leaving a previous project.
 Do not unnecessarily rewrite the existing JavaScript. Only fix issues you can identify and explain any changes before making them.
-```
 - **Summary:** Reviewed and browser-tested the project-start and return-home flows. All checks passed, so no application code changes were needed.
 - **Files changed:** `prompt-logs/camryn.md`
 
 ### Entry 27
 - **Date and time:** 2026-12-04T15:59:33.628-07:00
 - **Verbatim prompt:**
-```text
 Please review the updated homepage of THE GREEN MACHINE as if you were a first-time user.
 Evaluate:
 - Whether the purpose of the app is immediately clear.
@@ -305,14 +301,12 @@ Evaluate:
 - Identify any remaining improvements you recommend.
 
 Do not make changes yet. Give me a short list of your findings so I can review them first.
-```
 - **Summary:** Reviewed the homepage as a first-time user at desktop and mobile sizes; found the purpose and steps clear, with repetition in the feature highlights and a mobile-header polish opportunity. No application changes were made.
 - **Files changed:** None
 
 ### Entry 28
 - **Date and time:** 2026-12-04T16:02:54.451-07:00
 - **Verbatim prompt:**
-```text
 Okay now review the homepage for accessibility and responsive design.
 
 Check:
@@ -324,14 +318,12 @@ Check:
 - Whether animations respect the prefers-reduced-motion setting.
 - Whether decorative icons and graphics are appropriately hidden from screen readers.
 Please identify any problems and recommend fixes. Do not change unrelated parts of the application.
-```
 - **Summary:** Reviewed homepage contrast, structure, keyboard focus, responsive layouts, reduced motion, and decorative graphics. Recommended increasing the low-contrast gold focus outline; made no code changes.
 - **Files changed:** None
 
 ### Entry 29
 - **Date and time:** 2026-12-04T16:08:58.650-07:00
 - **Verbatim prompt:**
-```text
 Great now test the changes made to the homepage and project-start flow.
 
 Review the relevant validation cases in spec.md.
@@ -347,7 +339,6 @@ Check:
 Please report which checks passed, which failed, and anything that still needs manual testing.
 
 Do not claim a test passed unless you actually performed it.
-```
 - **Summary:** Browser-tested homepage/project navigation, reset behavior, responsive layouts, and project/report smoke flows locally. The materials-only and transportation fixtures matched expected emissions; the deployed Pages site and several broader validation cases remained untested at that time.
 - **Files changed:** None
 
@@ -372,9 +363,9 @@ Do not claim a test passed unless you actually performed it.
 ### Entry 33
 - **Date and time:** 2026-12-04T16:20:00.544-07:00
 - **Verbatim prompt:**
-```text
+text
 Okay now fix the web app so it doesn't show 404 error. Please do what you need to, to fix it. Show a list of what you did after performing the task.
-```
+
 - **Summary:** Rechecked the deployed root and direct `index.html` URL; both loaded the app. Identified the shared 404 tab as the signed-out GitHub Settings page, not the web app. No application changes were made.
 - **Files changed:** None
 
@@ -390,7 +381,7 @@ Commit these changes and push them to GitHub.
 ### Entry 35
 - **Date and time:** 2026-12-04T16:37:57.663-07:00
 - **Verbatim prompt:**
-```text
+text
 Please review AGENTS.md and confirm that you are following the individual prompt logging requirements for this project.
 
 My work must be recorded in prompt-logs/<my-github-username>.md.
@@ -398,7 +389,6 @@ My work must be recorded in prompt-logs/<my-github-username>.md.
 Please verify that you are logging every prompt verbatim, including prompts that do not result in code changes, and that you only modify my individual prompt log.
 
 Do not modify anyone else's prompt log.
-```
 - **Summary:** Reviewed `AGENTS.md` and found that the existing Camryn log used a display-name filename and omitted several recent prompts. Moved only Camryn's log to the GitHub username path and recorded the retained missing prompts verbatim.
 - **Files changed:** `prompt-logs/camryn.md` (renamed to `prompt-logs/camryncleo03.md`)
 
