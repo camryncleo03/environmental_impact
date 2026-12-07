@@ -71,3 +71,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “make another adjustment in outputs section of spec.md. For the past project inputs tab. add detail that says: "on past project input, user will be able to click on the name of a past project they created and see a short summary of the project results. at the bottom of this tab, they will be able to compare projects. make the compare project inputs separate from the above log of past projects by changing the background color sligthly. keep it consistent with other pages in the website that also have changed backgrounds.”
 - **What changed:** Updated Outputs to require clickable project names, short result summaries, and a visually distinct comparison section at the bottom of Past project inputs. Updated the corresponding validation case.
 - **Worked:** The spec edit passed documentation checks. Browser validation was not run.
+
+## Entry 11
+- **Date:** 2026-12-07
+- **Who:** Megan Johnson (`git config user.name`)
+- **Prompt:** “pull changes from github then open the updated app”
+- **What changed:** Pulled the latest GitHub changes and opened the updated deployed app for review.
+- **Worked:** Yes.
