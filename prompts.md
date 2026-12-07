@@ -121,3 +121,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Clarification:** Keep the darker foreground ridge and remove the lighter rear hill.
 - **What changed:** Removed the lighter rear-hill shape and its land-type-specific styling, leaving the foreground ridge as the single landscape hill.
 - **Worked:** Local and deployed browser checks passed; the lighter rear hill is removed and the darker foreground ridge remains.
+
+## Entry 18
+- **Date:** 2026-12-07
+- **Who:** Megan Johnson (`git config user.name`)
+- **Prompt:** “without obstructing the vegetation or water add more of the distinctive features that show each of the different landscapes are different from the others”
+- **What changed:** Added clearer crop rows, desert cacti and rocks, forest trees, grassland seed heads, mixed scrub and flowers, developed-site details, and wetland pools and reeds in the center area, away from the optional side overlays. Updated the site-preview requirement and validation expectation.
+- **Worked:** Local browser checks passed for all seven distinct scenes, overlay separation, all answer states, and mobile layout. Deployed verification is pending.
