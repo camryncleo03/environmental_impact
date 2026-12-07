@@ -17,3 +17,17 @@
 ### Remaining validation
 
 The other calculation, input-edge, history, CSV-failure, and accessibility cases in `spec.md` were not rerun in this task; this record does not claim the full validation plan passed.
+
+## Overlay placement and caption removal
+
+- **Run time:** 2026-12-07 09:27 MST
+- **App version:** Working tree based on commit `890822a`
+- **Environment:** Local HTTP, `http://127.0.0.1:8766/?sitePreviewValidation=132204b-followup`
+- **Browser:** VS Code browser, Chromium 150.0.7871.250 (Code 1.149.0)
+- **Operating system:** Windows
+
+| Test | Setup and actions | Expected result | Actual result | Status | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Overlay separation and caption removal | Opened the app over local HTTP, entered the environmental-information screen, selected all seven land types with both overlay answers set to Yes, and checked SVG feature bounds and visible text. Then set both answers to No and Unknown, and checked a 360-pixel-wide viewport. | Trees and water remain in separate reserved areas and do not overlap each land type's defining details. No visible caption text appears; the SVG keeps an accessible name reflecting current conditions. No overlays appear for No or Unknown, and the layout has no horizontal overflow. | For each of the seven land types, the tree and water feature bounds did not overlap its defining feature; the overlays did not overlap each other. The preview contained no visible text, while its accessible name updated. No overlays showed for No or Unknown. At 360 pixels wide, the document width was 345 pixels. No page errors occurred. | Pass | Browser screenshot captured in this session showing the illustration without a caption and with clear side overlays. |
+
+GitHub Pages validation of this follow-up is pending deployment. The other calculation, input-edge, history, CSV-failure, and accessibility cases remain unrerun; the full validation plan is not claimed as passed.

@@ -85,3 +85,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “adjust the describe project site page. Make it so existing land type and is the project within 300 feet of waterway dropdown box are not the same line. Below the is the project within 300 feet of a waterway create a graphic that represents their project area based on their answers. Start with a basic landscape that looks like the existing land type selection. If it is within 300 feet of waterway add some form of water to the graphic. If not leave the graphic as is. If vegetation will be removed add some trees/vegetation to the graphic. If not leave the graphic as is.”
 - **What changed:** Put the waterway selector on its own row and added a live landscape preview that changes with land type, waterway proximity, and vegetation-removal answers. Added the matching specification check.
 - **Worked:** Yes; local and deployed preview checks passed. The unrelated calculation, input-edge, history, CSV-failure, and accessibility cases in the full specification were not rerun.
+
+## Entry 13
+- **Date:** 2026-12-07
+- **Who:** Megan Johnson (`git config user.name`)
+- **Prompt:** “when the answer to the questions of waterway and vegetation are yes don't lett the added trees or water cover the foundational parts of the original landscape. Keep them to the side or adjust the original landscape to move the key features away form where the trees or water would be added. Also don't have words giving a description of the graphic”
+- **What changed:** Reserved separate side areas for the water and tree overlays, repositioned land-type details into the open center, removed the visible caption, and kept the dynamic scene label for screen readers. Updated the specification and validation plan.
+- **Worked:** Pending validation.
