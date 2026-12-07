@@ -128,6 +128,7 @@ The app will have a clean, modern design with a sustainability theme.
 - Charts and visual comparisons.
 - Color-coded environmental impact indicators.
 - A clear project report that is easy to read.
+- Use a sprout icon in a circular pale-green badge beside the GREEN MACHINE wordmark. Match its silhouette, leaf colors, and soil detail to the home-screen plant animation, replacing unrelated symbols such as the clover. Keep the logo static and independent of the project's concern score.
 - Include a plant visual as a supplementary incentive: healthy for low concern, slightly wilted for moderate concern, and wilted for high concern.
 - Respect the user's reduced-motion preference; the plant animation must not be required to understand the result.
 - Keep the app professional and understandable to users without an environmental engineering background. Use responsive layouts, keyboard-accessible controls, visible field labels, and clear text errors. Do not rely on color alone to convey meaning.

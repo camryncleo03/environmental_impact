@@ -25,3 +25,11 @@ No prompt entries attributed to Annie were present in the previous `prompts.md` 
 - **Summary:** Fetched GitHub and confirmed there were no commits beyond the changes already reviewed.
 - **Files changed:** `prompt-logs/annie.md`
 - **Worked:** Yes; local `main` is synchronized with `origin/main`.
+
+### Entry 4
+- **Date and time:** 2026-12-06T20:43:07-07:00
+- **Who:** Annie Thompson
+- **Verbatim prompt:** “update spec.md sheet and add detail to Look and feel section. Make the logo for the green machine to match the plant animation.”
+- **Summary:** Specified a sprout logo matching the plant visual and replaced the header's clover mark with the sprout icon.
+- **Files changed:** `spec.md`, `index.html`, `prompt-logs/annie.md`
+- **Worked:** Yes; the browser confirmed the logo matches the home-screen sprout, and both calculation fixtures passed.
