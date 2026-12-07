@@ -410,6 +410,7 @@
     .report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .report-card { min-width: 0; padding: 1.2rem; }
     .report-card.wide { grid-column: 1 / -1; }
+    .report-card.context-card { background: #f0f7ef; border-color: #c9decf; }
     .metric-list { display: grid; gap: .55rem; margin: 0; }
     .metric-row { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .45rem; border-bottom: 1px solid var(--line); }
     .metric-row:last-child { padding-bottom: 0; border-bottom: 0; }
@@ -420,6 +421,30 @@
     .emission-item-head { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
     .bar-track { height: .65rem; overflow: hidden; border-radius: 999px; background: #e7eee8; }
     .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #83bd8d, var(--green)); }
+    .material-visuals { display: grid; grid-template-columns: minmax(12rem, .7fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; margin: 1rem 0 1.5rem; }
+    .pie-chart { width: min(100%, 15rem); aspect-ratio: 1; justify-self: center; border: 1px solid var(--line); border-radius: 50%; background: conic-gradient(#e7eee8 0% 100%); }
+    .pie-legend { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+    .pie-legend-item { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: .65rem; align-items: start; }
+    .pie-legend-swatch { width: 1rem; height: 1rem; margin-top: .2rem; border-radius: .2rem; }
+    .pie-legend-detail { display: grid; gap: .1rem; }
+    .pie-legend-detail strong { overflow-wrap: anywhere; }
+    .pie-legend-detail span { color: var(--muted); font-size: .9rem; }
+    .report-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; border-bottom: 1px solid var(--line); }
+    .report-tab { padding: .7rem 1rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font-weight: 750; }
+    .report-tab[aria-selected="true"] { border-color: var(--green); color: var(--green-dark); }
+    .past-inputs-panel { display: grid; gap: 1rem; }
+    .history-list { display: grid; gap: .75rem; }
+    .history-entry, .comparison-panel { padding: 1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--paper); }
+    .history-entry summary { cursor: pointer; font-weight: 750; }
+    .history-entry ul { margin-bottom: 0; }
+    .history-status { margin: 0; color: var(--muted); }
+    .history-error { color: #752c27; }
+    .history-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .comparison-table-wrap { overflow-x: auto; }
+    .comparison-table { width: 100%; border-collapse: collapse; }
+    .comparison-table th, .comparison-table td { min-width: 12rem; padding: .7rem; border: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre-line; }
+    .comparison-table th:first-child { min-width: 9rem; }
+    .comparison-table thead th { background: var(--green-soft); }
     .recommendations { margin: 0; padding-left: 1.2rem; }
     .recommendations li + li { margin-top: .45rem; }
     .fine-print { margin: 1rem 0 0; color: var(--muted); font-size: .88rem; }
@@ -452,6 +477,7 @@
       .feature-highlight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
       .feature-highlight { min-height: 0; padding: .75rem; font-size: .86rem; }
       .form-grid, .material-grid, .report-grid { grid-template-columns: 1fr; }
+      .material-visuals, .history-controls { grid-template-columns: 1fr; }
       .project-overview.has-summary { grid-template-columns: 1fr; }
       .project-overview.has-summary .location-map { grid-column: 1; grid-row: 1; }
       .project-overview.has-summary .project-summary { grid-column: 1; grid-row: 2; }
@@ -763,7 +789,34 @@
           <button class="button secondary" type="button" id="editEnvironmentButton">Edit site</button>
         </div>
       </div>
-      <div id="reportContent"></div>
+      <div class="report-tabs" role="tablist" aria-label="Report views">
+        <button class="report-tab" id="currentReportTab" type="button" role="tab" aria-selected="true" aria-controls="reportContent" tabindex="0">Current report</button>
+        <button class="report-tab" id="pastInputsTab" type="button" role="tab" aria-selected="false" aria-controls="pastInputsPanel" tabindex="-1">Past project inputs</button>
+      </div>
+      <div id="reportContent" role="tabpanel" aria-labelledby="currentReportTab" tabindex="0"></div>
+      <section class="past-inputs-panel" id="pastInputsPanel" role="tabpanel" aria-labelledby="pastInputsTab" tabindex="0" hidden>
+        <div>
+          <h2>Past project inputs</h2>
+          <p>Saved project inputs are stored in this browser so you can reference them later and compare projects.</p>
+        </div>
+        <p class="history-status" id="projectHistoryStatus" role="status" aria-live="polite"></p>
+        <div class="history-list" id="projectHistoryList"></div>
+        <section class="comparison-panel" aria-labelledby="compareInputsHeading">
+          <h3 id="compareInputsHeading">Compare project inputs</h3>
+          <div class="history-controls">
+            <div class="field">
+              <label for="compareProjectA">First project</label>
+              <select id="compareProjectA"></select>
+            </div>
+            <div class="field">
+              <label for="compareProjectB">Second project</label>
+              <select id="compareProjectB"></select>
+            </div>
+          </div>
+          <button class="button secondary" type="button" id="compareInputsButton">Compare inputs</button>
+          <div id="projectComparison" aria-live="polite"></div>
+        </section>
+      </section>
     </section>
   </main>
 
@@ -773,6 +826,8 @@
 
       const csvPath = "Construction_Material_Carbon_Calculator_Populated.csv";
       const transportFactor = 0.2919944636;
+      const projectHistoryKey = "green-machine-project-history-v1";
+      const pieColors = ["#237247", "#d59d25", "#477c9d", "#a43e37", "#8a6cab", "#d27a45", "#397e78", "#7d8f3e"];
       const requiredHeaders = [
         "Material Type",
         "Material/Product",
@@ -1463,6 +1518,241 @@
         return { points, level, provisional: unknowns.length > 0, concerns, unknowns };
       }
 
+      function createProjectSnapshot(calculations, environment) {
+        return {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+          savedAt: new Date().toISOString(),
+          name: $("#projectName").value.trim() || "Untitled project",
+          location: $("#projectLocation").value || "Location not specified",
+          description: $("#projectDescription").value.trim(),
+          materials: calculations.map(item => ({
+            type: item.type,
+            name: item.name,
+            quantity: item.quantity,
+            unit: item.unit,
+            weight: item.weight,
+            distance: item.distance,
+            method: item.method
+          })),
+          environment: {
+            siteArea: environment.siteArea,
+            disturbedArea: environment.disturbedArea,
+            landType: $("#landType").value,
+            waterway: $("#waterway").value,
+            vegetation: $("#vegetation").value
+          }
+        };
+      }
+
+      function isProjectSnapshot(entry) {
+        return Boolean(entry &&
+          typeof entry.id === "string" &&
+          typeof entry.savedAt === "string" &&
+          Number.isFinite(Date.parse(entry.savedAt)) &&
+          typeof entry.name === "string" &&
+          typeof entry.location === "string" &&
+          typeof entry.description === "string" &&
+          Array.isArray(entry.materials) &&
+          entry.materials.every(item =>
+            item &&
+            typeof item.type === "string" &&
+            typeof item.name === "string" &&
+            Number.isFinite(item.quantity) &&
+            typeof item.unit === "string" &&
+            (item.weight === null || Number.isFinite(item.weight)) &&
+            Number.isFinite(item.distance) &&
+            typeof item.method === "string"
+          ) &&
+          entry.environment &&
+          Number.isFinite(entry.environment.siteArea) &&
+          Number.isFinite(entry.environment.disturbedArea) &&
+          typeof entry.environment.landType === "string" &&
+          typeof entry.environment.waterway === "string" &&
+          typeof entry.environment.vegetation === "string");
+      }
+
+      function readProjectHistory() {
+        try {
+          const stored = localStorage.getItem(projectHistoryKey);
+          if (stored === null) return { entries: [], error: "" };
+          const entries = JSON.parse(stored);
+          if (!Array.isArray(entries) || !entries.every(isProjectSnapshot)) {
+            throw new Error("Stored project inputs do not match the expected format.");
+          }
+          return { entries, error: "" };
+        } catch (error) {
+          console.error("Unable to read saved project inputs.", error);
+          return { entries: [], error: "Past project inputs could not be loaded from this browser." };
+        }
+      }
+
+      function saveProjectSnapshot(snapshot) {
+        const history = readProjectHistory();
+        if (history.error) return { error: history.error };
+        try {
+          const entries = [snapshot, ...history.entries];
+          localStorage.setItem(projectHistoryKey, JSON.stringify(entries));
+          return { error: "" };
+        } catch (error) {
+          console.error("Unable to save project inputs.", error);
+          return { error: "This browser could not save the project inputs. Check browser storage settings and try again." };
+        }
+      }
+
+      function formatSavedDate(entry) {
+        return new Date(entry.savedAt).toLocaleString("en-US");
+      }
+
+      function formatSnapshotMaterials(snapshot) {
+        if (!snapshot.materials.length) return "No material inputs";
+        return snapshot.materials.map(item => {
+          const weight = item.weight === null ? "not entered" : `${item.weight} US short tons`;
+          return `${item.type} — ${item.name}: ${item.quantity} ${item.unit}; transportation weight ${weight}; ${item.distance} miles round trip; ${item.method}`;
+        }).join("\n");
+      }
+
+      function createHistoryEntry(snapshot) {
+        const details = document.createElement("details");
+        details.className = "history-entry";
+        const summary = document.createElement("summary");
+        summary.textContent = `${snapshot.name} · Saved ${formatSavedDate(snapshot)}`;
+        const inputs = document.createElement("ul");
+        const rows = [
+          ["Project location", snapshot.location],
+          ["Project description", snapshot.description || "Not provided"],
+          ["Material inputs", formatSnapshotMaterials(snapshot)],
+          ["Total site area", `${snapshot.environment.siteArea} square feet`],
+          ["Disturbed land area", `${snapshot.environment.disturbedArea} square feet`],
+          ["Existing land type", snapshot.environment.landType],
+          ["Within 300 feet of a waterway or wetland", snapshot.environment.waterway],
+          ["Vegetation removal", snapshot.environment.vegetation]
+        ];
+        rows.forEach(([label, value]) => {
+          const item = document.createElement("li");
+          item.textContent = `${label}: ${value}`;
+          inputs.append(item);
+        });
+        details.append(summary, inputs);
+        return details;
+      }
+
+      function snapshotComparisonValues(snapshot) {
+        return [
+          snapshot.name,
+          snapshot.location,
+          snapshot.description || "Not provided",
+          formatSnapshotMaterials(snapshot),
+          `${snapshot.environment.siteArea} square feet`,
+          `${snapshot.environment.disturbedArea} square feet`,
+          snapshot.environment.landType,
+          snapshot.environment.waterway,
+          snapshot.environment.vegetation
+        ];
+      }
+
+      function renderProjectComparison(first, second) {
+        const container = $("#projectComparison");
+        container.replaceChildren();
+        if (first.id === second.id) {
+          container.textContent = "Choose two different saved project entries to compare their inputs.";
+          return;
+        }
+        const labels = [
+          "Project name",
+          "Project location",
+          "Project description",
+          "Materials and transportation inputs",
+          "Total site area",
+          "Disturbed land area",
+          "Existing land type",
+          "Within 300 feet of a waterway or wetland",
+          "Vegetation removal"
+        ];
+        const tableWrap = document.createElement("div");
+        tableWrap.className = "comparison-table-wrap";
+        const table = document.createElement("table");
+        table.className = "comparison-table";
+        const head = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        const blankHeader = document.createElement("th");
+        blankHeader.scope = "col";
+        headerRow.append(blankHeader);
+        [first, second].forEach((snapshot, index) => {
+          const th = document.createElement("th");
+          th.scope = "col";
+          th.textContent = `${index === 0 ? "First" : "Second"} project: ${snapshot.name} · Saved ${formatSavedDate(snapshot)}`;
+          headerRow.append(th);
+        });
+        head.append(headerRow);
+        const body = document.createElement("tbody");
+        const firstValues = snapshotComparisonValues(first);
+        const secondValues = snapshotComparisonValues(second);
+        labels.forEach((label, index) => {
+          const row = document.createElement("tr");
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = label;
+          const firstCell = document.createElement("td");
+          firstCell.textContent = firstValues[index];
+          const secondCell = document.createElement("td");
+          secondCell.textContent = secondValues[index];
+          row.append(th, firstCell, secondCell);
+          body.append(row);
+        });
+        table.append(head, body);
+        tableWrap.append(table);
+        container.append(tableWrap);
+      }
+
+      function renderPastInputs(message = "", isError = false) {
+        const history = readProjectHistory();
+        const entries = history.entries;
+        const status = $("#projectHistoryStatus");
+        const list = $("#projectHistoryList");
+        const firstSelect = $("#compareProjectA");
+        const secondSelect = $("#compareProjectB");
+        const compareButton = $("#compareInputsButton");
+        const comparison = $("#projectComparison");
+        list.replaceChildren();
+        firstSelect.replaceChildren();
+        secondSelect.replaceChildren();
+        comparison.replaceChildren();
+        history.error && (message = history.error, isError = true);
+        status.textContent = message || (entries.length
+          ? `${entries.length} saved project input ${entries.length === 1 ? "set is" : "sets are"} available in this browser.`
+          : "No project inputs have been saved in this browser yet.");
+        status.classList.toggle("history-error", isError);
+        if (entries.length) entries.forEach(entry => list.append(createHistoryEntry(entry)));
+        else if (!history.error) {
+          const empty = document.createElement("p");
+          empty.textContent = "Generate a project report to save its inputs for later reference.";
+          list.append(empty);
+        }
+        entries.forEach((entry, index) => {
+          const label = `${entry.name} · Saved ${formatSavedDate(entry)}`;
+          firstSelect.add(new Option(label, entry.id));
+          secondSelect.add(new Option(label, entry.id));
+          if (index === 1) secondSelect.selectedIndex = 1;
+        });
+        firstSelect.disabled = entries.length < 2;
+        secondSelect.disabled = entries.length < 2;
+        compareButton.disabled = entries.length < 2;
+      }
+
+      function activateReportTab(tabName, focus = false) {
+        const currentSelected = tabName === "current";
+        const currentTab = $("#currentReportTab");
+        const pastTab = $("#pastInputsTab");
+        currentTab.setAttribute("aria-selected", String(currentSelected));
+        currentTab.tabIndex = currentSelected ? 0 : -1;
+        pastTab.setAttribute("aria-selected", String(!currentSelected));
+        pastTab.tabIndex = currentSelected ? -1 : 0;
+        $("#reportContent").hidden = !currentSelected;
+        $("#pastInputsPanel").hidden = currentSelected;
+        if (!currentSelected) renderPastInputs();
+        if (focus) (currentSelected ? currentTab : pastTab).focus();
+      }
+
       function renderReport(calculations, environment) {
         const materialTotal = calculations.reduce((sum, item) => sum + item.materialEmissions, 0);
         const transportTotal = calculations.reduce((sum, item) => sum + item.transportEmissions, 0);
@@ -1533,6 +1823,64 @@
         emissionsCard.className = "report-card wide";
         const emissionsHeading = document.createElement("h2");
         emissionsHeading.textContent = "Material emissions";
+        const materialGroups = new Map();
+        calculations.forEach(item => {
+          const key = `${item.type}\u0000${item.name}`;
+          const existing = materialGroups.get(key);
+          if (existing) existing.emissions += item.materialEmissions;
+          else materialGroups.set(key, { name: item.name, type: item.type, emissions: item.materialEmissions });
+        });
+        const materialSlices = [...materialGroups.values()].sort((left, right) => right.emissions - left.emissions);
+        const pie = document.createElement("div");
+        pie.className = "pie-chart";
+        pie.setAttribute("role", "img");
+        const positiveSlices = materialSlices.filter(slice => slice.emissions > 0);
+        const gradientStops = [];
+        let piePosition = 0;
+        if (materialTotal > 0) {
+          positiveSlices.forEach((slice, index) => {
+            const start = piePosition;
+            piePosition += slice.emissions / materialTotal * 100;
+            const end = index === positiveSlices.length - 1 ? 100 : piePosition;
+            gradientStops.push(`${pieColors[materialSlices.indexOf(slice) % pieColors.length]} ${start}% ${end}%`);
+          });
+          pie.style.background = `conic-gradient(${gradientStops.join(", ")})`;
+          pie.setAttribute("aria-label", `Material emissions allocation: ${positiveSlices.map(slice => `${slice.name}, ${formatEmission(slice.emissions)}, ${(slice.emissions / materialTotal * 100).toFixed(2)} percent`).join("; ")}`);
+        } else {
+          pie.setAttribute("aria-label", `No material emissions to allocate; total material emissions are ${formatEmission(materialTotal)}.`);
+        }
+        const legend = document.createElement("ul");
+        legend.className = "pie-legend";
+        materialSlices.forEach(slice => {
+          const index = materialSlices.indexOf(slice);
+          const share = materialTotal > 0 ? `${(slice.emissions / materialTotal * 100).toFixed(2)}% of material emissions` : "Share not applicable (zero material emissions)";
+          const item = document.createElement("li");
+          item.className = "pie-legend-item";
+          const swatch = document.createElement("span");
+          swatch.className = "pie-legend-swatch";
+          swatch.style.backgroundColor = pieColors[index % pieColors.length];
+          swatch.setAttribute("aria-hidden", "true");
+          const detail = document.createElement("span");
+          detail.className = "pie-legend-detail";
+          const name = document.createElement("strong");
+          name.textContent = `${slice.type} · ${slice.name}`;
+          const value = document.createElement("span");
+          value.textContent = `${formatEmission(slice.emissions)} · ${share}`;
+          detail.append(name, value);
+          item.append(swatch, detail);
+          legend.append(item);
+        });
+        if (!materialSlices.length) {
+          const emptyLegend = document.createElement("li");
+          emptyLegend.textContent = "No material rows were added.";
+          legend.append(emptyLegend);
+        }
+        const materialVisuals = document.createElement("div");
+        materialVisuals.className = "material-visuals";
+        materialVisuals.append(pie, legend);
+        const chartNote = document.createElement("p");
+        chartNote.className = "fine-print";
+        chartNote.textContent = "The pie chart shows each material's proportion of material emissions. Transportation emissions are reported separately.";
         const emissionList = document.createElement("div");
         emissionList.className = "emission-list";
         const sortedCalculations = [...calculations].sort((a, b) => b.materialEmissions - a.materialEmissions);
@@ -1566,7 +1914,7 @@
           empty.textContent = "No material rows were added.";
           emissionList.append(empty);
         }
-        emissionsCard.append(emissionsHeading, emissionList);
+        emissionsCard.append(emissionsHeading, materialVisuals, chartNote, emissionList);
 
         const breakdown = document.createElement("section");
         breakdown.className = "report-card";
@@ -1618,7 +1966,7 @@
         siteCard.append(siteHeading, siteMetrics);
 
         const concernCard = document.createElement("section");
-        concernCard.className = "report-card";
+        concernCard.className = "report-card context-card";
         const concernHeading = document.createElement("h2");
         concernHeading.textContent = "Potential environmental concerns";
         const concernList = document.createElement("ul");
@@ -1638,7 +1986,7 @@
         concernCard.append(concernHeading, concernList);
 
         const recommendationCard = document.createElement("section");
-        recommendationCard.className = "report-card wide";
+        recommendationCard.className = "report-card wide context-card";
         const recommendationHeading = document.createElement("h2");
         recommendationHeading.textContent = "Recommendations";
         const recommendationList = document.createElement("ul");
@@ -1653,6 +2001,9 @@
 
         reportGrid.append(emissionsCard, breakdown, siteCard, concernCard, recommendationCard);
         content.append(reportGrid);
+        const saveResult = saveProjectSnapshot(createProjectSnapshot(calculations, environment));
+        renderPastInputs(saveResult.error || "Project inputs saved in this browser.", Boolean(saveResult.error));
+        activateReportTab("current");
       }
 
       $("#startButton").addEventListener("click", () => {
@@ -1706,6 +2057,32 @@
       });
       $("#editProjectButton").addEventListener("click", () => showScreen("projectScreen"));
       $("#editEnvironmentButton").addEventListener("click", () => showScreen("environmentScreen"));
+      $("#currentReportTab").addEventListener("click", () => activateReportTab("current"));
+      $("#pastInputsTab").addEventListener("click", () => activateReportTab("past"));
+      $(".report-tabs").addEventListener("keydown", event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" && event.key !== "Home" && event.key !== "End") return;
+        event.preventDefault();
+        const nextTab = event.key === "Home"
+          ? "current"
+          : event.key === "End"
+            ? "past"
+            : event.target.id === "currentReportTab" ? "past" : "current";
+        activateReportTab(nextTab, true);
+      });
+      $("#compareInputsButton").addEventListener("click", () => {
+        const history = readProjectHistory();
+        if (history.error) {
+          renderPastInputs(history.error, true);
+          return;
+        }
+        const first = history.entries.find(entry => entry.id === $("#compareProjectA").value);
+        const second = history.entries.find(entry => entry.id === $("#compareProjectB").value);
+        if (!first || !second) {
+          $("#projectComparison").textContent = "Select two saved project entries before comparing inputs.";
+          return;
+        }
+        renderProjectComparison(first, second);
+      });
       $("#siteArea").addEventListener("input", () => {
         const site = getInputNumber($("#siteArea"));
         const disturbed = getInputNumber($("#disturbedArea"));
