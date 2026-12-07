@@ -98,4 +98,4 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Who:** Megan Johnson (`git config user.name`)
 - **Prompt:** “Adjust the format of the questions to how it was before the graphic was added and keep the graphic kind of small and below the waterway questions”
 - **What changed:** Restored the original two-column layout for the land-type and waterway questions, kept vegetation on the next form row, and reduced the centered illustration below the environmental questions.
-- **Worked:** Yes; local browser checks passed for the restored two-column question layout, compact centered preview, all seven land types, Yes/No/Unknown overlays, and mobile overflow. Deployed verification is pending.
+- **Worked:** Yes; local and deployed browser checks passed for the restored two-column question layout, compact centered preview, all seven land types, Yes/No/Unknown overlays, and mobile overflow.
