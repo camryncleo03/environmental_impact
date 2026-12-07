@@ -106,3 +106,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “make it so the dropdown box for existing land type and project within 300 feet are on the same line. Make the graphic be a square below the 300 feet of waterway question and next to the vegetation questions”
 - **What changed:** Kept land type and waterway on one row, placed a square landscape preview beside the vegetation question on the following row, and updated the site-preview requirement and validation expectation.
 - **Worked:** Local and deployed browser checks passed for the shared land-type/waterway row, square preview beside vegetation, all seven land types, Yes/No/Unknown overlays, and mobile layout.
+
+## Entry 16
+- **Date:** 2026-12-07
+- **Who:** Megan Johnson (`git config user.name`)
+- **Prompt:** “make the graphic in the same spot but make it more rectangular or make it not so tall so it doesn't extend the info box very far past the questions”
+- **What changed:** Kept the preview beside vegetation and below the waterway question, changed it to a compact landscape aspect ratio, and shortened the visible scene so the form panel extends less below the questions.
+- **Worked:** Pending validation.
