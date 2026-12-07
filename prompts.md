@@ -170,3 +170,10 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Prompt:** “Pull the latest changes from GitHub and summarize what my teammates changed since my last session.”
 - **What changed:** Fast-forwarded `main` to the latest GitHub commit and summarized the incoming site-preview, report-history/chart, CSV-loading, specification, and validation updates.
 - **Worked:** Yes; `main` is synchronized with `origin/main`, and the local prompt-log edit was preserved.
+
+## Entry 25
+- **Date:** 2026-12-07
+- **Who:** Annie Thompson (`git config user.name` is unset)
+- **Prompt:** “can you make sure all of the prompts are added to the prompt-logs”
+- **What changed:** Compared the per-person prompt logs with the legacy prompt list and retained session history, then backfilled the missing records and marked unavailable timestamps or outcomes.
+- **Worked:** Yes; all identified prompts were added to their respective member logs.

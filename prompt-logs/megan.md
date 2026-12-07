@@ -206,3 +206,69 @@ Entries are kept in the old prompt-log order. The old `prompts.md` did not prese
 - **Summary:** Committed and pushed all pending project-input visual updates and prompt-log entries.
 - **Files changed:** `index.html`, `prompt-logs/megan.md`
 - **Worked:** Yes; the changes were committed and pushed to GitHub.
+
+The following entries backfill Megan's prompts from the legacy `prompts.md`. That file retained the date and prompt text but not the original time.
+
+### Entry 33
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “pull changes from github then open the updated app”
+- **Summary:** Pulled the latest GitHub changes and opened the deployed app for review.
+- **Files changed:** None
+- **Worked:** Yes; the deployed app opened for review.
+
+### Entry 34
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “adjust the describe project site page. Make it so existing land type and is the project within 300 feet of waterway dropdown box are not the same line. Below the is the project within 300 feet of a waterway create a graphic that represents their project area based on their answers. Start with a basic landscape that looks like the existing land type selection. If it is within 300 feet of waterway add some form of water to the graphic. If not leave the graphic as is. If vegetation will be removed add some trees/vegetation to the graphic. If not leave the graphic as is.”
+- **Summary:** Added a live land-type landscape preview with conditional water and vegetation overlays and separated the waterway question layout.
+- **Files changed:** `index.html`, `spec.md`, `validation-results.md`
+- **Worked:** Yes; local and deployed landscape-preview checks passed.
+
+### Entry 35
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “when the answer to the questions of waterway and vegetation are yes don't lett the added trees or water cover the foundational parts of the original landscape. Keep them to the side or adjust the original landscape to move the key features away form where the trees or water would be added. Also don't have words giving a description of the graphic”
+- **Summary:** Reserved side areas for overlays, kept key land features clear, removed the visible caption, and retained an accessible scene description.
+- **Files changed:** `index.html`, `spec.md`, `validation-results.md`
+- **Worked:** Yes; local and deployed preview checks passed for all land types and overlay states.
+
+### Entry 36
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “Adjust the format of the questions to how it was before the graphic was added and keep the graphic kind of small and below the waterway questions”
+- **Summary:** Restored the two-column land-type and waterway questions, placed vegetation beneath them, and made the preview compact.
+- **Files changed:** `index.html`, `spec.md`, `validation-results.md`
+- **Worked:** Yes; local and deployed layout, land-type, overlay, and narrow-screen checks passed.
+
+### Entry 37
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “make it so the dropdown box for existing land type and project within 300 feet are on the same line. Make the graphic be a square below the 300 feet of waterway question and next to the vegetation questions”
+- **Summary:** Placed the land-type and waterway controls on one row, with a square preview beside vegetation below.
+- **Files changed:** `index.html`, `spec.md`, `validation-results.md`
+- **Worked:** Yes; local and deployed checks passed for all land types, overlay states, and mobile layout.
+
+### Entry 38
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “make the graphic in the same spot but make it more rectangular or make it not so tall so it doesn't extend the info box very far past the questions”
+- **Summary:** Kept the preview beside vegetation and shortened it to a landscape rectangle.
+- **Files changed:** `index.html`, `spec.md`, `validation-results.md`
+- **Worked:** Yes; local and deployed preview placement and responsive checks passed.
+
+### Entry 39
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “In the graphic of the landscape removed the hill that is in the back so there is only the lighter colored one”
+- **Clarification:** Keep the darker foreground ridge and remove the lighter rear hill.
+- **Summary:** Removed the lighter rear hill while retaining the foreground ridge.
+- **Files changed:** `index.html`, `spec.md`, `validation-results.md`
+- **Worked:** Yes; local and deployed checks confirmed a single ridge.
+
+### Entry 40
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “without obstructing the vegetation or water add more of the distinctive features that show each of the different landscapes are different from the others”
+- **Summary:** Added distinctive central features for all seven land types, clear of the water and vegetation overlays.
+- **Files changed:** `index.html`, `spec.md`, `validation-results.md`
+- **Worked:** Yes; local and deployed checks covered all seven scenes and overlay states.
+
+### Entry 41
+- **Date and time:** 2026-12-07 (time unavailable in legacy `prompts.md`)
+- **Verbatim prompt:** “push all changes to github”
+- **Summary:** Requested pushing the landscape and validation updates.
+- **Files changed:** `prompts.md`
+- **Worked:** Yes; the prompt log records the changes as pushed.
