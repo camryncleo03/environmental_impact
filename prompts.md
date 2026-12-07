@@ -84,4 +84,4 @@ The local `git config user.name` value is unset. The repository's existing Annie
 - **Who:** Megan Johnson (`git config user.name`)
 - **Prompt:** “adjust the describe project site page. Make it so existing land type and is the project within 300 feet of waterway dropdown box are not the same line. Below the is the project within 300 feet of a waterway create a graphic that represents their project area based on their answers. Start with a basic landscape that looks like the existing land type selection. If it is within 300 feet of waterway add some form of water to the graphic. If not leave the graphic as is. If vegetation will be removed add some trees/vegetation to the graphic. If not leave the graphic as is.”
 - **What changed:** Put the waterway selector on its own row and added a live landscape preview that changes with land type, waterway proximity, and vegetation-removal answers. Added the matching specification check.
-- **Worked:** Pending validation.
+- **Worked:** Yes; local and deployed preview checks passed. The unrelated calculation, input-edge, history, CSV-failure, and accessibility cases in the full specification were not rerun.
