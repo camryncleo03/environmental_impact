@@ -1,3 +1,27 @@
 # Annie Prompt Log
 
 No prompt entries attributed to Annie were present in the previous `prompts.md` or the retained repository session history through 2026-12-04T15:25:16.624-07:00. Her assigned project work is recorded in `spec.md` under Team workflow, but no Annie-authored prompt was available to migrate.
+
+### Entry 1
+- **Date and time:** 2026-12-02T19:18:07-07:00
+- **Who:** Annie Thompson (active Git author identity; `git config user.name` is unset)
+- **Verbatim prompt:** “Pull the latest changes from GitHub and summarize what my teammates changed since my last session.”
+- **Summary:** Pulled the latest GitHub commits, reviewed the app, specification, README, and workflow updates, and verified the calculation fixtures.
+- **Files changed:** `prompt-logs/annie.md`
+- **Worked:** Yes; the latest changes are integrated and the app's two calculation fixtures passed locally.
+
+### Entry 2
+- **Date and time:** 2026-12-02T19:22:59-07:00
+- **Who:** Annie Thompson (active Git author identity; `git config user.name` is unset)
+- **Verbatim prompt:** “how do I open the webapp on my browser”
+- **Summary:** Confirmed the live GitHub Pages URL and provided a local HTTP-server command.
+- **Files changed:** `prompt-logs/annie.md`
+- **Worked:** Yes; the Pages site loaded and the local preview loaded over HTTP.
+
+### Entry 3
+- **Date and time:** 2026-12-06T20:08:57-07:00
+- **Who:** Annie Thompson (active Git author identity; `git config user.name` is unset)
+- **Verbatim prompt:** “Pull the latest changes from GitHub and summarize what my teammates changed since my last session.”
+- **Summary:** Fetched GitHub and confirmed there were no commits beyond the changes already reviewed.
+- **Files changed:** `prompt-logs/annie.md`
+- **Worked:** Yes; local `main` is synchronized with `origin/main`.
