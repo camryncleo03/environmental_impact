@@ -108,11 +108,13 @@ Recommendations use deterministic rules based on project inputs; they do not req
 The app will generate a project environmental report containing:
 - Total estimated carbon emissions (kg CO₂e).
 - Carbon emissions from each material.
+- A pie chart displaying material emissions by proportion, showing how total emissions are allocated across materials.
 - Estimated transportation emissions.
 - A breakdown of which materials contribute the most emissions.
 - A local environmental screening score.
 - Potential environmental concerns identified.
 - Recommendations for reducing environmental impacts.
+- A report-page tab that stores past project inputs so users can reference them later and compare them with other project inputs.
 The report will include charts and color-coded results to make the information easy to understand.
 
 - Show each emission factor and its reference unit.
@@ -128,6 +130,7 @@ The app will have a clean, modern design with a sustainability theme.
 - Charts and visual comparisons.
 - Color-coded environmental impact indicators.
 - A clear project report that is easy to read.
+- On the report page, use a slightly different background for the "Potential environmental concerns" and "Recommendations" sections so they appear separate from the quantitative report details.
 - Use a sprout icon in a circular pale-green badge beside the GREEN MACHINE wordmark. Match its silhouette, leaf colors, and soil detail to the home-screen plant animation, replacing unrelated symbols such as the clover. Keep the logo static and independent of the project's concern score.
 - Include a plant visual as a supplementary incentive: healthy for low concern, slightly wilted for moderate concern, and wilted for high concern.
 - Respect the user's reduced-motion preference; the plant animation must not be required to understand the result.
