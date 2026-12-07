@@ -1,6 +1,8 @@
 # Annie Prompt Log
 
-No prompt entries attributed to Annie were present in the previous `prompts.md` or the retained repository session history through 2026-12-04T15:25:16.624-07:00. Her assigned project work is recorded in `spec.md` under Team workflow, but no Annie-authored prompt was available to migrate.
+This is Annie Thompson's individual log at prompt-logs/annie.md. New requests are recorded verbatim with their submission time, summary, and files changed, including requests that do not result in application-code changes. Some imported legacy entries came from prompts.md, which did not preserve every original prompt or timestamp; those entries are explicitly marked as paraphrased or unavailable rather than presented as verbatim.
+
+
 
 ### Entry 1
 - **Date and time:** 2026-12-02T19:18:07-07:00
